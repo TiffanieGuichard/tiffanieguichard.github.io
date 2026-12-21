@@ -284,6 +284,57 @@
       .card, .exp, .stat { break-inside: avoid; }
       a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
     }
+    .skill-groups { display: grid; gap: 18px; }
+    .sg { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: start; }
+    .sg-lbl { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; padding-top: 6px; }
+    .sg .stack { margin: 0; }
+    @media (max-width: 700px) {
+      .sg { grid-template-columns: 1fr; gap: 8px; }
+      .sg .stack span { font-size: 0.75rem; padding: 4px 10px; }
+    }
+    /* ---------- Phone layout ---------- */
+    section[id] { scroll-margin-top: 110px; }
+    .more-btn { display: none; }
+    @media (max-width: 1000px) {
+      .nav-inner { flex-wrap: wrap; row-gap: 6px; padding: 10px 20px 0; }
+      .nav-right { display: contents; }
+      .lang { order: 2; }
+      .nav-links { display: flex; order: 3; width: 100%; overflow-x: auto; gap: 6px; padding: 4px 0 10px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { display: inline-block; padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; }
+      .logo { padding: 10px 0; }
+    }
+    @media (max-width: 700px) {
+      main { padding: 0 20px; }
+      section { padding: 44px 0 !important; }
+      .hero { padding: 28px 0 36px !important; }
+      .hero-grid { grid-template-columns: 1fr auto !important; gap: 0 14px !important; align-items: start; }
+      .photo-wrap { order: 0 !important; grid-row: 1; grid-column: 2; justify-self: end; }
+      .photo-wrap img { width: 92px !important; height: 92px !important; border-radius: 16px; }
+      .photo-wrap::before { inset: 6px -6px -6px 6px; border-radius: 16px; }
+      .hero-grid > div:first-child { display: contents; }
+      .terminal-line { grid-row: 1; grid-column: 1; align-self: center; margin: 0; }
+      .hero-grid > div:first-child > *:not(.terminal-line) { grid-column: 1 / -1; }
+      .photo-wrap { grid-row: 1 / span 2 !important; }
+      .hero-grid .status { grid-column: 1 !important; grid-row: 2; font-size: 0.68rem; margin: 8px 0 0; align-self: start; }
+      .hero .lead { font-size: 1rem; }
+      .hero .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .hero .buttons .btn { text-align: center; margin: 0; }
+      .hero h1 { font-size: 1.85rem !important; margin-top: 14px; }
+      .highlights { grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-top: 28px !important; }
+      .stat { padding: 12px; }
+      .stat .num { font-size: 1.2rem; }
+      .stat .lbl { font-size: 0.75rem; line-height: 1.35; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; font-size: 0.82rem; }
+      .facts li:last-child { grid-column: 1 / -1; }
+      h2 { margin-bottom: 20px; }
+      .card { padding: 18px !important; }
+      .job ul.clip li:nth-child(n+2) { display: none; }
+      .exp-card dl.clip > div:nth-child(2), .exp-card dl.clip > div:nth-child(4) { display: none; }
+      .more-btn { display: inline-block; margin-top: 8px; padding: 8px 0; background: none; border: none;
+        color: var(--accent-2); font-family: var(--mono); font-size: 0.8rem; cursor: pointer; }
+    }
   </style>
 </head>
 <body>
@@ -561,8 +612,11 @@
     <section id="skills">
       <div class="section-label">// 06. skills</div>
       <h2>Toolbox</h2>
-      <div class="stack core-skills">
-        <span>Python</span><span>Java</span><span>SQL</span><span>RAG &amp; LLM evaluation</span><span>PostgreSQL / pgvector</span><span>Linux &amp; Docker</span>
+      <div class="skill-groups">
+        <div class="sg"><div class="sg-lbl">Languages</div><div class="stack"><span>Python</span><span>Java</span><span>SQL</span><span>JavaScript</span><span>Go</span><span>C</span><span>Groovy</span><span>RISC-V assembly</span><span>HTML / CSS</span></div></div>
+        <div class="sg"><div class="sg-lbl">AI &amp; data</div><div class="stack"><span>RAG &amp; LLM evaluation</span><span>LangChain4j</span><span>Ollama</span><span>Arize Phoenix</span><span>Jupyter</span><span>NumPy</span></div></div>
+        <div class="sg"><div class="sg-lbl">Frameworks &amp; testing</div><div class="stack"><span>Grails</span><span>Taack</span><span>Ruby on Rails</span><span>Playwright</span><span>Selenium</span><span>Geb</span></div></div>
+        <div class="sg"><div class="sg-lbl">Systems &amp; tools</div><div class="stack"><span>PostgreSQL / pgvector</span><span>Linux &amp; Docker</span><span>Git / GitHub</span><span>Gradle</span></div></div>
       </div>
     </section>
 
@@ -1129,8 +1183,12 @@
   <script>
     // Language switch: English is written in the page; other languages swap text in place.
     (function () {
+      Object.assign(window.I18N.fr, {"Languages":"Langages","AI & data":"IA et données","Frameworks & testing":"Frameworks et tests","Systems & tools":"Systèmes et outils"});
+      Object.assign(window.I18N.tr, {"Languages":"Diller","AI & data":"Yapay zekâ ve veri","Frameworks & testing":"Framework'ler ve test","Systems & tools":"Sistemler ve araçlar"});
+      Object.assign(window.I18N.es, {"Languages":"Lenguajes","AI & data":"IA y datos","Frameworks & testing":"Frameworks y pruebas","Systems & tools":"Sistemas y herramientas"});
+      Object.assign(window.I18N.pt, {"Languages":"Linguagens","AI & data":"IA e dados","Frameworks & testing":"Frameworks e testes","Systems & tools":"Sistemas e ferramentas"});
       const SEL = "nav .nav-links a, h1, h2, h3, p:not(.coursework):not(.tt-classes), main li, dt, dd, .tag, .when, .status, .btn, " +
-        ".section-label, .tt-h, .tt-legend span, .tt-ticks span, .card-links a, .card-links span, .stat .lbl, .stat .num, .coursework .lbl, .cw-proj, .built";
+        ".section-label, .tt-h, .tt-legend span, .tt-ticks span, .card-links a, .card-links span, .stat .lbl, .stat .num, .coursework .lbl, .cw-proj, .built, .sg-lbl";
       const norm = t => t.replace(/\s+/g, " ").trim();
       const chosen = [];
       document.querySelectorAll(SEL).forEach(el => {
@@ -1153,6 +1211,35 @@
       let saved = "en";
       try { saved = localStorage.getItem("lang") || "en"; } catch (e) {}
       apply(["en", "fr", "tr", "es", "pt"].includes(saved) ? saved : "en");
+    })();
+  </script>
+  <script>
+    /* Phone: show the key line first, with a button for the rest */
+    (function () {
+      const L = {
+        en: ["Show more", "Show less", "Read more"], fr: ["Voir plus", "Voir moins", "Lire la suite"],
+        tr: ["Daha fazla", "Daha az", "Devamını oku"], es: ["Ver más", "Ver menos", "Leer más"],
+        pt: ["Ver mais", "Ver menos", "Ler mais"]
+      };
+      const btns = [];
+      function label(b) {
+        const t = L[window.CUR_LANG] || L.en;
+        b.textContent = b.target.classList.contains("clip") ? "+ " + (b.kind === "job" ? t[0] : t[2]) : "− " + t[1];
+      }
+      function add(target, kind) {
+        target.classList.add("clip");
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "more-btn"; b.target = target; b.kind = kind;
+        b.setAttribute("aria-expanded", "false");
+        b.addEventListener("click", () => {
+          const open = target.classList.toggle("clip") === false;
+          b.setAttribute("aria-expanded", String(open)); label(b);
+        });
+        target.after(b); btns.push(b); label(b);
+      }
+      document.querySelectorAll(".job ul").forEach(u => { if (u.children.length > 1) add(u, "job"); });
+      document.querySelectorAll(".exp-card dl.exp").forEach(d => { if (d.children.length > 3) add(d, "card"); });
+      document.getElementById("lang").addEventListener("change", () => btns.forEach(label));
     })();
   </script>
 </body>
