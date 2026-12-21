@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="twitter:card" content="summary" />
+  <title>Tiffanie Guichard | Software Engineer</title>
+  <meta name="description" content="Tiffanie Guichard, UC Berkeley CS student building AI and software systems. Open to software engineering and ML roles in the Bay Area." />
+  <meta property="og:title" content="Tiffanie Guichard | Software Engineer" />
+  <meta property="og:description" content="Berkeley CS senior building AI systems and measuring whether they actually work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tiffanieguichard.github.io/" />
+  <meta property="og:image" content="https://tiffanieguichard.github.io/headshot.jpg" />
+  <meta property="og:image:alt" content="Portrait of Tiffanie Guichard" />
+  <link rel="canonical" href="https://tiffanieguichard.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='16' fill='%234ade80' text-anchor='middle'>TG</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-alt: #11161d;
+      --card: #151b23;
+      --border: #232c38;
+      --text: #e6edf3;
+      --muted: #8b98a8;
+      --accent: #4ade80;
+      --accent-2: #38bdf8;
+      --todo: #f59e0b;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Placeholder marker: search the file for class="todo" to find everything to fill in */
+    .todo {
+      color: var(--todo);
+      border-bottom: 1px dashed var(--todo);
+    }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .lang { font-family: var(--mono); font-size: 0.8rem; color: var(--text); background: var(--bg-alt);
+      border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; cursor: pointer; }
+    .lang:hover, .lang:focus { border-color: var(--accent); outline: none; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 88px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--mono); color: var(--accent);
+      font-size: 0.85rem; margin-bottom: 8px;
+    }
+    h2 { font-size: 1.9rem; margin-bottom: 32px; letter-spacing: -0.02em; }
+
+    /* Hero */
+    .hero { padding: 120px 0 96px; }
+    .terminal-line { font-family: var(--mono); color: var(--muted); margin-bottom: 20px; }
+    .terminal-line .prompt { color: var(--accent); }
+    .cursor {
+      display: inline-block; width: 9px; height: 1.1em;
+      background: var(--accent); vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.1; letter-spacing: -0.03em; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin: 20px 0 32px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.85rem;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--muted); margin-bottom: 28px;
+    }
+    .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      font-family: var(--mono); font-size: 0.9rem;
+      padding: 10px 18px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+    .btn.primary { background: var(--accent); color: #062b14; border-color: var(--accent); font-weight: 500; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; }
+    .facts { list-style: none; font-family: var(--mono); font-size: 0.9rem; }
+    .facts li { padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .facts li span { color: var(--text); display: block; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, #14202a, var(--card)); }
+    .card .tag {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .stack span {
+      font-family: var(--mono); font-size: 0.75rem;
+      padding: 3px 10px; border-radius: 999px; background: var(--bg-alt); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .card-links { margin-top: 16px; font-family: var(--mono); font-size: 0.85rem; display: flex; gap: 16px; }
+
+    /* Experience timeline */
+    .timeline { border-left: 2px solid var(--border); padding-left: 28px; }
+    .job { position: relative; margin-bottom: 40px; }
+    .job:last-child { margin-bottom: 0; }
+    .job::before {
+      content: ""; position: absolute; left: -35px; top: 8px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .job .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+    .job h3 { font-size: 1.1rem; margin: 4px 0; }
+    .job h3 .org { color: var(--accent-2); font-weight: 500; }
+    .job ul { color: var(--muted); padding-left: 18px; margin-top: 8px; }
+    .job li { margin-bottom: 4px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .skill-group h3 { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); margin-bottom: 12px; font-weight: 500; }
+    .skill-group .stack { margin-top: 0; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .contact .buttons { justify-content: center; }
+
+    footer {
+      text-align: center; padding: 32px 24px; color: var(--muted);
+      font-family: var(--mono); font-size: 0.8rem; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .hero { padding: 80px 0 64px; }
+    }
+
+    /* Hero with photo */
+    .hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: center; }
+    .photo-wrap { position: relative; justify-self: end; }
+    .photo-wrap img {
+      width: 280px; height: 280px; object-fit: cover; border-radius: 20px;
+      border: 1px solid var(--border); position: relative; z-index: 1; display: block;
+    }
+    .photo-wrap::before {
+      content: ""; position: absolute; inset: 14px -14px -14px 14px;
+      border: 2px solid var(--accent); border-radius: 20px; z-index: 0;
+    }
+    .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat .num { font-family: var(--mono); font-size: 1.5rem; color: var(--accent); }
+    .stat .lbl { color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 1000px) { .highlights { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .photo-wrap { justify-self: start; order: -1; }
+      .photo-wrap img { width: 180px; height: 180px; }
+      .highlights { grid-template-columns: 1fr; }
+    }
+    .coursework { margin-top: 24px; color: var(--muted); font-size: 0.95rem; }
+    .coursework .lbl { font-family: var(--mono); color: var(--accent); font-size: 0.85rem; margin-right: 6px; }
+    .core-skills span { font-size: 0.9rem; padding: 6px 14px; }
+    .card-chart { width: 100%; margin-top: 16px; border-radius: 8px; background: #fafafa; display: block; }
+    .section-intro { color: var(--muted); margin: -16px 0 28px; max-width: 640px; }
+    .exp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 6px 0 4px; }
+    .exp div { border-left: 2px solid var(--border); padding-left: 12px; }
+    .exp dt { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .exp dd { color: var(--muted); font-size: 0.93rem; }
+    .exp dd strong { color: var(--text); font-weight: 600; }
+    .card:not(.featured) .exp { grid-template-columns: 1fr; }
+    .card.wide { grid-column: 1 / -1; }
+    .wide .card-chart, .featured .card-chart { max-width: 680px; }
+    .card.wide .exp { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px) { .card.wide .exp { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .exp { grid-template-columns: 1fr; } }
+    .tt { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .tt-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .tt-when { font-family: var(--mono); font-size: 1.6rem; color: var(--accent); }
+    .tt-legend { font-family: var(--mono); font-size: 0.75rem; display: flex; gap: 16px; color: var(--muted); }
+    .tt-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .l-now::before { background: var(--accent); }
+    .l-old::before { background: #3a4350; }
+    #tt-range { width: 100%; cursor: pointer; }
+    .tt-ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 2px 2px 24px; }
+    .tt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .tt-h { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .tt-list { list-style: none; }
+    .tt-list li { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 8px; margin-bottom: 6px;
+      background: rgba(74, 222, 128, 0.07); border: 1px solid rgba(74, 222, 128, 0.25); font-size: 0.93rem; animation: fadein 0.25s ease; }
+    .tt-list.old li { background: transparent; border-color: var(--border); color: #8a95a3; }
+    .tt-list .badge { margin-left: auto; white-space: nowrap; font-family: var(--mono); font-size: 0.7rem; color: #8a95a3; }
+    .tt-list li.empty { border-style: dashed; font-style: italic; }
+    .tt-classes { font-family: var(--mono); font-size: 0.8rem; color: var(--accent-2); margin-top: 10px; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 700px) { .tt-cols { grid-template-columns: 1fr; } .tt { padding: 18px; } }
+    .facts .fl { font-style: normal; }
+    /* Slider thumb: big enough to drag with a thumb */
+    #tt-range { -webkit-appearance: none; appearance: none; background: transparent; height: 40px; }
+    #tt-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #2a3340; }
+    #tt-range::-moz-range-track { height: 6px; border-radius: 3px; background: #2a3340; }
+    #tt-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%;
+      background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); cursor: grab; }
+    #tt-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+    #tt-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(74,222,128,0.5); }
+    .tt-list li.more { background: none; border: none; padding: 0; }
+    .tt-list li.more button { width: 100%; padding: 12px; border-radius: 8px; border: 1px dashed var(--border); background: none;
+      color: var(--accent-2); font-family: var(--mono); font-size: 0.8rem; cursor: pointer; }
+    @media (max-width: 700px) {
+      .tt-list li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; }
+      .tt-list .badge { grid-column: 2; margin-left: 0; width: auto; margin-top: 4px; }
+      .tt-list li.more { display: block; }
+      .tt-when { font-size: 1.25rem; }
+      .lang { padding: 10px 10px; font-size: 0.85rem; }
+      .card-links { flex-wrap: wrap; }
+      .card-links a { display: inline-block; padding: 10px 0; }
+      .btn { padding: 12px 18px; }
+      .hero h1 { font-size: 2rem; }
+    }
+    a:focus-visible, .btn:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent, #4ade80); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: #0d1117; color: #4ade80; padding: 8px 12px; border: 1px solid #4ade80; border-radius: 6px; }
+    .skip:focus { left: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      nav, .lang, .skip, #tt-range, .tt-controls, .tt-ticks, .hero .btn { display: none !important; }
+      * { color: #000 !important; background: transparent !important; box-shadow: none !important; border-color: #bbb !important; }
+      @page { margin: 14mm; }
+      html { font-size: 11px; }
+      #timeline, .photo-wrap, .terminal-line { display: none !important; }
+      .hero-grid { grid-template-columns: 1fr !important; }
+      .hero { padding: 0 !important; min-height: 0 !important; }
+      section { padding: 18px 0 !important; }
+      .highlights { grid-template-columns: repeat(4, 1fr) !important; margin-top: 16px !important; }
+      .card, .exp, .stat { break-inside: avoid; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <!--
+    HOW TO EDIT
+    Anything shown in orange with a dashed underline (class="todo") is a guess or a placeholder.
+    Search this file for "todo" to find them all, fix the text, and remove the class.
+  -->
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#top">~/tiffanie</a>
+      <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#timeline">time travel</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#leadership">community</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+      <select id="lang" class="lang" aria-label="Language">
+        <option value="en">EN · English</option>
+        <option value="fr">FR · Français</option>
+        <option value="tr">TR · Türkçe</option>
+        <option value="es">ES · Español</option>
+        <option value="pt">PT · Português</option>
+      </select>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="terminal-line"><span class="prompt">$</span> whoami <span class="cursor"></span></div>
+          <div class="status"><span class="dot"></span> Open to 2027 new grad roles · SWE / ML · Bay Area</div>
+          <h1>Hi, I'm Tiffanie Guichard.<br />
+            I build <span class="grad">AI systems</span> and test them for real.</h1>
+          <p class="lead">
+            I'm a Berkeley CS senior who loves understanding how AI works and building tools that make hard
+            things clearer for real people. Raised between Mexico, Turkey and French classrooms. Graduating May 2027.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="#projects">See my work</a>
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+            <a class="btn" href="https://github.com/TiffanieGuichard" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://linkedin.com/in/tiffanieguichard" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <div class="photo-wrap">
+          <img src="headshot.jpg" alt="Portrait of Tiffanie Guichard" width="800" height="800" />
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="stat"><div class="num">3.80</div><div class="lbl">GPA, B.A. Computer Science, UC Berkeley</div></div>
+        <div class="stat"><div class="num">2.5 → 4</div><div class="lbl">RAG answer quality out of 5 (LLM-judged) after my changes at CITEL</div></div>
+        <div class="stat"><div class="num">9,000</div><div class="lbl">LLM-judge scores from my RAG evaluation pipeline</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">languages: French, Spanish, English, Turkish, Portuguese</div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">// 01. about</div>
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a Computer Science senior at UC Berkeley. The part of building AI I enjoy most is the part people
+            often skip: checking whether it actually works. At CITEL in Paris that meant building the evaluation
+            pipeline for an enterprise RAG system. At Berkeley it means testing an open-source AI tutor that real
+            courses depend on.
+          </p>
+          <p>
+            I was born in Mexico, grew up in Istanbul, went to French schools my whole life and have worked in Paris,
+            so I speak French, Spanish, English, Turkish and Portuguese. Outside of code you'll find me scuba diving,
+            skiing, swimming, traveling or playing board games.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><em class="fl">Based in</em><span>Berkeley, CA</span></li>
+          <li><em class="fl">Studying</em><span>B.A. Computer Science, UC Berkeley, May 2027</span></li>
+          <li><em class="fl">Interests</em><span>AI evaluation · RAG · RL · Systems</span></li>
+          <li><em class="fl">Off the keyboard</em><span>Scuba diving · Skiing · Swimming · Travel · Board games</span></li>
+          <li><em class="fl">Languages</em><span>French · Spanish · English · Turkish · Portuguese</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TIME TRAVEL -->
+    <section id="timeline">
+      <div class="section-label">// 02. time travel</div>
+      <h2>Which version of me?</h2>
+      <p class="section-intro">
+        My RAG project was about telling current facts from outdated ones. Here's the same idea applied to me:
+        drag the slider and see what was true about me at each point, and what was already in the past.
+      </p>
+      <div class="tt">
+        <div class="tt-head">
+          <div class="tt-when" id="tt-when" aria-live="polite">Winter break 2026–27</div>
+          <div class="tt-legend"><span class="l-now">current then</span><span class="l-old">in the past</span></div>
+        </div>
+        <input type="range" id="tt-range" min="0" max="16" step="1" value="14" aria-label="Choose a semester" />
+        <div class="tt-ticks"><span>Summer 2022</span><span>← drag →</span><span>Summer 2027</span></div>
+        <div class="tt-cols">
+          <div>
+            <h3 class="tt-h">True at this point</h3>
+            <ul id="tt-now" class="tt-list"></ul>
+            <noscript><p>Turn on JavaScript to use the time-travel slider. The Experience and Projects sections below have the same information.</p></noscript>
+            <p class="tt-classes" id="tt-classes"></p>
+          </div>
+          <div>
+            <h3 class="tt-h">Already in the past</h3>
+            <ul id="tt-old" class="tt-list old"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">// 03. experience</div>
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="when">Fall 2026 – Present · Berkeley, CA</div>
+          <h3>Undergraduate Research Assistant · <span class="org">UC Berkeley, Open Adaptive Tutor (OATutor)</span></h3>
+          <ul>
+            <li>Selected through URAP to join Prof. Zachary Pardos's team building an open-source AI adaptive tutoring system for college classrooms.</li>
+            <li>Platform QA for a tutor serving live SJSU and OpenStax courses with 13,000+ problems: built a Python/Playwright pipeline that auto-submits reference answers and verifies grading and LaTeX rendering, and found about 170 answers the grader couldn't read.</li>
+            <li>Fixed 27 of those answers through pull requests, working with the development and content teams.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="when">Summer 2026 · Paris, France</div>
+          <h3>Software Engineering Intern, AI / RAG Systems · <span class="org">CITEL</span></h3>
+          <ul>
+            <li>Implemented LLM-assisted document classification and metadata-aware reranking for an enterprise RAG system (Groovy, Grails, Taack, LangChain4j).</li>
+            <li>Added configurable RAG controls for embedding models, chunking, classifiers, similarity thresholds and reranked retrieval.</li>
+            <li>Designed a 50-question golden set and built an automated evaluation pipeline (Geb/Selenium, Python) across models, prompts and retrieval modes: 3,000 answers and 9,000 LLM-judge scores. Average judged quality rose from 2.5 to 4 out of 5.</li>
+            <li>Found that wrong labels came from stale metadata left in Postgres after reindexing, re-embedded the data and verified the fix.</li>
+            <li>Integrated PostgreSQL/pgvector semantic retrieval and tested local embedding and chat models through Ollama.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="when">Summer 2025 · Paris, France</div>
+          <h3>Software Engineering Intern, Taack Framework · <span class="org">CITEL</span></h3>
+          <ul>
+            <li>Built a full-stack library app in Taack/Grails with admin and user roles, rentals, returns and rental history.</li>
+            <li>Wrote step-by-step GitHub project skeletons and docs so new developers could learn the framework.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="when">Feb 2023 – Aug 2023 · Istanbul, Turkey</div>
+          <h3>Startup Intern · <span class="org">First Batch</span></h3>
+          <ul>
+            <li>Supported a startup building decentralized workloads for AI training, mapping developer and partnership channels.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="when">Summer 2022 · Istanbul, Turkey</div>
+          <h3>Software Engineering Intern · <span class="org">Solvoyo</span></h3>
+          <ul>
+            <li>Improved web and UI features of supply-chain software used by Unilever, P&amp;G and Schneider Electric.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">// 04. projects</div>
+      <h2>Things I've built</h2>
+      <p class="section-intro">I write up each project like an experiment: the question, what I built, what happened, and what I learned.</p>
+      <div class="projects">
+
+        <div class="card featured exp-card">
+          <div class="tag">ENTERPRISE RAG · CITEL, PARIS · SUMMER 2026 · 7 WEEKS</div>
+          <h3>Enterprise RAG system and evaluation pipeline</h3>
+          <dl class="exp">
+            <div><dt>Question</dt><dd>Of all the options for an enterprise RAG over private documents (embedding models, chat models, chunk sizes, prompts, classification, reranking), which ones measurably improve answer quality?</dd></div>
+            <div><dt>What I built</dt><dd>Document classification, metadata-aware reranking and configurable retrieval on top of an existing RAG (Postgres with vector search). Then an evaluation pipeline from scratch: a 50-question golden set, every combination of settings tested, each answer scored by three LLM judges, and analysis in Jupyter to decide what to keep.</dd></div>
+            <div><dt>Result</dt><dd><strong>3,000 answers and 9,000 judge scores, in 7 weeks.</strong> Swapping the embedding model raised average answer quality from <strong>2.5 to 3.5 out of 5</strong>, and reranking plus classification raised it to <strong>4</strong> (LLM-judge scores).</dd></div>
+            <div><dt>Lesson</dt><dd>The RAG kept showing labels that no longer existed, always the same ones, so it wasn't hallucination. Old labels were stored beside each chunk's embedding and reindexing didn't clear them. I re-embedded and verified every new row. Consistent wrong outputs point to the data, not the model.</dd></div>
+          </dl>
+          <div class="stack">
+            <span>Groovy / Grails</span><span>LangChain4j</span><span>PostgreSQL / pgvector</span><span>Ollama</span><span>Python</span><span>Selenium</span>
+          </div>
+          <div class="card-links"><span style="color:var(--muted)">Internal company project</span></div>
+        </div>
+
+        <div class="card exp-card">
+          <div class="tag">OPEN SOURCE · EDTECH · FALL 2026</div>
+          <h3>OATutor platform QA</h3>
+          <dl class="exp">
+            <div><dt>Question</dt><dd>Does every problem in a live tutor actually grade correctly?</dd></div>
+            <div><dt>What I built</dt><dd>A Python/Playwright pipeline that auto-submits reference answers and checks grading and LaTeX rendering across 13,000+ problems used in live SJSU and OpenStax courses.</dd></div>
+            <div><dt>Result</dt><dd>It flagged <strong>about 170 answers</strong> the grader couldn't read. I fixed <strong>27</strong> through pull requests.</dd></div>
+          </dl>
+          <div class="stack"><span>Python</span><span>Playwright</span><span>QA</span></div>
+        </div>
+
+        <div class="card exp-card">
+          <div class="tag">FULL STACK · CITEL, PARIS · SUMMER 2025</div>
+          <h3>Book Library app &amp; Taack tutorials</h3>
+          <dl class="exp">
+            <div><dt>Goal</dt><dd>Help new developers learn the Taack framework by building something real.</dd></div>
+            <div><dt>What I built</dt><dd>A full-stack library app in Taack/Grails with admin and user roles, book copies, rentals, returns and rental history.</dd></div>
+            <div><dt>Result</dt><dd>Published step-by-step GitHub project skeletons and docs so developers can build each stage themselves.</dd></div>
+          </dl>
+          <div class="stack"><span>Groovy / Grails</span><span>Taack</span><span>Docs</span></div>
+        </div>
+
+
+        <div class="card exp-card">
+          <div class="tag">AI · RAG · FALL 2026</div>
+          <h3>"Which version of me does the AI believe?"</h3>
+          <dl class="exp">
+            <div><dt>Question</dt><dd>When my own documents contradict each other over time, which version does an AI believe?</dd></div>
+            <div><dt>Result</dt><dd>Labeling document versions cut outdated answers from <strong>36% to 8%</strong> at <strong>about a quarter of the cost</strong>, across 300 runs.</dd></div>
+          </dl>
+          <div class="stack"><span>Python</span><span>RAG</span><span>Arize Phoenix</span></div>
+          <div class="card-links"><a href="https://github.com/TiffanieGuichard/which-version-of-me" target="_blank" rel="noopener">Code →</a><a href="arize_results.png" target="_blank" rel="noopener">Results chart →</a></div>
+        </div>
+
+
+      </div>
+      <p class="coursework">
+        <span class="lbl">Relevant coursework (UC Berkeley):</span>
+        Machine Learning (CS 189) · Artificial Intelligence (CS 188) · Operating Systems (CS 162) ·
+        Database Systems (CS 186) · Computer Security (CS 161) · Computer Networks (CS 168) ·
+        Software Engineering (CS 169A) · Computer Architecture (CS 61C) · Data Structures (CS 61B) ·
+        Discrete Math &amp; Probability (CS 70) · Linear Algebra &amp; Differential Equations (Math 54) ·
+        Data, Prediction &amp; Law (Legal Studies 123) · Ethics, Engineering &amp; Society (Engin 125)
+        <br /><span class="lbl">Spring 2027:</span>
+        Deep Reinforcement Learning (CS 185) · Efficient Algorithms (CS 170) · User Interface Design (CS 160)
+      </p>
+      <p class="coursework">
+        <span class="lbl">Coursework projects (UC Berkeley):</span>
+        <span class="cw-proj">Secure encrypted file sharing (CS 161, Go) · RookieDB relational database (CS 186, Java)</span>
+      </p>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <div class="section-label">// 05. community</div>
+      <h2>Leadership &amp; community</h2>
+      <div class="timeline">
+        <div class="job">
+          <h3>Board Member · <span class="org">Open Computing Facility (OCF)</span></h3>
+          <ul><li>Berkeley's student-run computing group, where I'm learning how Linux servers, networking and containers fit together.</li></ul>
+        </div>
+        <div class="job">
+          <div class="when">2024 – 2026</div>
+          <h3>Technology Board Member · <span class="org">Brazilian Student Association (BRASA)</span></h3>
+          <ul><li>Built and maintained the club's public website and improved its accessibility.</li></ul>
+        </div>
+        <div class="job">
+                    <div class="when">May 2023 – Aug 2023</div>
+          <h3>Ambassador · <span class="org">HUB21</span></h3>
+          <ul><li>Ran workshops and webinars for aspiring programmers.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">// 06. skills</div>
+      <h2>Toolbox</h2>
+      <div class="stack core-skills">
+        <span>Python</span><span>Java</span><span>SQL</span><span>RAG &amp; LLM evaluation</span><span>PostgreSQL / pgvector</span><span>Linux &amp; Docker</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="section-label">// 07. contact</div>
+      <h2>Let's talk</h2>
+      <p>I'm looking for new grad roles starting after May 2027 in software engineering and machine learning, especially at Bay Area startups.
+        Email is the fastest way to reach me.</p>
+      <div class="buttons">
+        <a class="btn primary" href="mailto:tiffanieguichard@berkeley.edu">tiffanieguichard@berkeley.edu</a>
+        <a class="btn" href="https://linkedin.com/in/tiffanieguichard" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/TiffanieGuichard" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="built">Built by Tiffanie Guichard</span> · <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // Translations. Keys are the English text of each element; values are the translated HTML.
+    window.SLIDER_TR = {"fr": {"Summer": "Été", "Fall": "Automne", "Spring": "Printemps", "Winter break 2026–27": "Vacances d'hiver 2026–27", " (now)": " (maintenant)", "until ": "fin : ", "Taking: ": "Cours : ", "Classes: ": "Cours : ", "empty": "Rien pour l'instant. C'est la plus ancienne version de moi.", "done": "CS 189 et CS 168 terminés · ensuite : CS 185 (Deep RL) · CS 170 · CS 160", "more": "Voir les {n} autres"}, "tr": {"Summer": "Yaz", "Fall": "Güz", "Spring": "Bahar", "Winter break 2026–27": "2026–27 kış tatili", " (now)": " (şimdi)", "until ": "bitiş: ", "Taking: ": "Aldığım dersler: ", "Classes: ": "Dersler: ", "empty": "Henüz bir şey yok. Bu benim en eski versiyonum.", "done": "CS 189 ve CS 168 bitti · sırada: CS 185 (Deep RL) · CS 170 · CS 160", "more": "{n} tane daha göster"}, "es": {"Summer": "Verano", "Fall": "Otoño", "Spring": "Primavera", "Winter break 2026–27": "Vacaciones de invierno 2026–27", " (now)": " (ahora)", "until ": "hasta ", "Taking: ": "Cursando: ", "Classes: ": "Clases: ", "empty": "Nada todavía. Esta es la versión más antigua de mí.", "done": "CS 189 y CS 168 terminados · lo siguiente: CS 185 (Deep RL) · CS 170 · CS 160", "more": "Ver {n} más"}, "pt": {"Summer": "Verão", "Fall": "Outono", "Spring": "Primavera", "Winter break 2026–27": "Férias de inverno 2026–27", " (now)": " (agora)", "until ": "até ", "Taking: ": "Cursando: ", "Classes: ": "Disciplinas: ", "empty": "Nada ainda. Esta é a versão mais antiga de mim.", "done": "CS 189 e CS 168 concluídas · a seguir: CS 185 (Deep RL) · CS 170 · CS 160", "more": "Ver mais {n}"}, "en": {"more": "Show {n} more"}};
+    window.FACTS_TR = {"Student at a French high school in Istanbul": {"fr": "Élève dans un lycée français à Istanbul", "tr": "İstanbul'da bir Fransız lisesinde öğrenci", "es": "Estudiante en un liceo francés en Estambul", "pt": "Aluna de um liceu francês em Istambul"}, "Software engineering intern at Solvoyo, Istanbul": {"fr": "Stagiaire en génie logiciel chez Solvoyo, Istanbul", "tr": "Solvoyo'da yazılım mühendisliği stajyeri, İstanbul", "es": "Pasante de ingeniería de software en Solvoyo, Estambul", "pt": "Estagiária de engenharia de software na Solvoyo, Istambul"}, "Startup intern at First Batch (decentralized AI training)": {"fr": "Stagiaire chez First Batch (entraînement d'IA décentralisé)", "tr": "First Batch'te girişim stajyeri (merkeziyetsiz yapay zekâ eğitimi)", "es": "Pasante en First Batch (entrenamiento de IA descentralizado)", "pt": "Estagiária na First Batch (treinamento de IA descentralizado)"}, "HUB21 ambassador, running workshops for new programmers": {"fr": "Ambassadrice HUB21, ateliers pour programmeurs débutants", "tr": "HUB21 elçisi, yeni programcılar için atölyeler", "es": "Embajadora de HUB21, talleres para nuevos programadores", "pt": "Embaixadora da HUB21, com workshops para novos programadores"}, "Computer Science student at UC Berkeley": {"fr": "Étudiante en informatique à UC Berkeley", "tr": "UC Berkeley'de bilgisayar bilimi öğrencisi", "es": "Estudiante de Ciencias de la Computación en UC Berkeley", "pt": "Aluna de Ciência da Computação na UC Berkeley"}, "BRASA technology board: built the club website": {"fr": "Bureau technologique de BRASA : création du site de l'association", "tr": "BRASA teknoloji kurulu: kulüp web sitesini geliştirdim", "es": "Junta de tecnología de BRASA: construí el sitio web del club", "pt": "Diretoria de tecnologia da BRASA: construí o site da associação"}, "Built a 2D tile-based game in Java and JavaScript": {"fr": "Création d'un jeu 2D en tuiles en Java et JavaScript", "tr": "Java ve JavaScript ile 2D karo tabanlı bir oyun geliştirdim", "es": "Creé un juego 2D de casillas en Java y JavaScript", "pt": "Criei um jogo 2D de tiles em Java e JavaScript"}, "Intern at CITEL, Paris: Book Library app and Taack tutorials": {"fr": "Stage chez CITEL, Paris : application de bibliothèque et tutoriels Taack", "tr": "CITEL'de stajyer, Paris: kütüphane uygulaması ve Taack eğitimleri", "es": "Pasante en CITEL, París: app de biblioteca y tutoriales de Taack", "pt": "Estágio na CITEL, Paris: app de biblioteca e tutoriais de Taack"}, "AI/RAG intern at CITEL, Paris: reranking and a 9,000-score eval pipeline": {"fr": "Stage IA/RAG chez CITEL, Paris : reranking et pipeline d'évaluation à 9 000 notes", "tr": "CITEL'de yapay zekâ/RAG stajyeri, Paris: yeniden sıralama ve 9.000 puanlık değerlendirme pipeline'ı", "es": "Pasante de IA/RAG en CITEL, París: reranking y un pipeline de evaluación de 9.000 puntuaciones", "pt": "Estágio de IA/RAG na CITEL, Paris: reranking e um pipeline de avaliação com 9.000 notas"}, "\"Which version of me?\" RAG project: outdated answers 36% to 8%": {"fr": "Projet RAG « Quelle version de moi ? » : réponses dépassées de 36 % à 8 %", "tr": "\"Benim hangi versiyonum?\" RAG projesi: eskimiş cevaplar %36'dan %8'e", "es": "Proyecto RAG \"¿Qué versión de mí?\": respuestas desactualizadas del 36 % al 8 %", "pt": "Projeto de RAG \"Qual versão de mim?\": respostas desatualizadas de 36% para 8%"}, "Research assistant on OATutor (URAP), platform QA": {"fr": "Assistante de recherche sur OATutor (URAP), QA de la plateforme", "tr": "OATutor'da araştırma asistanı (URAP), platform QA", "es": "Asistente de investigación en OATutor (URAP), QA de la plataforma", "pt": "Assistente de pesquisa no OATutor (URAP), QA da plataforma"}, "Graduated from UC Berkeley, May 2027": {"fr": "Diplômée de UC Berkeley, mai 2027", "tr": "UC Berkeley'den mezun, Mayıs 2027", "es": "Graduada de UC Berkeley, mayo de 2027", "pt": "Formada pela UC Berkeley, maio de 2027"}, "Looking for a new grad role in SWE / ML": {"fr": "À la recherche d'un poste de jeune diplômée en SWE / ML", "tr": "SWE / ML alanında yeni mezun pozisyonu arıyorum", "es": "Buscando un puesto de recién graduada en SWE / ML", "pt": "Procurando uma vaga de recém-formada em SWE / ML"}};
+    window.I18N = {
+ "fr": {
+  "about": "à propos",
+  "time travel": "voyage dans le temps",
+  "experience": "expérience",
+  "projects": "projets",
+  "community": "engagement",
+  "skills": "compétences",
+  "contact": "contact",
+  "// 01. about": "// 01. à propos",
+  "// 02. time travel": "// 02. voyage dans le temps",
+  "// 03. experience": "// 03. expérience",
+  "// 04. projects": "// 04. projets",
+  "// 05. community": "// 05. engagement",
+  "// 06. skills": "// 06. compétences",
+  "// 07. contact": "// 07. contact",
+  "Open to 2027 new grad roles · SWE / ML · Bay Area": "<span class=\"dot\"></span> Ouverte aux postes de jeune diplômée 2027 · SWE / ML · Bay Area",
+  "Hi, I'm Tiffanie Guichard. I build AI systems and test them for real.": "Bonjour, je suis Tiffanie Guichard.<br />Je construis des <span class=\"grad\">systèmes d'IA</span> et je les teste en conditions réelles.",
+  "I'm a Berkeley CS senior who loves understanding how AI works and building tools that make hard things clearer for real people. Raised between Mexico, Turkey and French classrooms. Graduating May 2027.": "Étudiante en dernière année d'informatique à Berkeley, j'adore comprendre comment fonctionne l'IA et créer des outils qui rendent les choses difficiles plus claires pour de vraies personnes. J'ai grandi entre le Mexique, la Turquie et les salles de classe françaises. Diplômée en mai 2027.",
+  "See my work": "Voir mes projets",
+  "Resume ↓": "CV ↓",
+  "GPA, B.A. Computer Science, UC Berkeley": "Moyenne (GPA), licence d'informatique, UC Berkeley",
+  "RAG answer quality out of 5 (LLM-judged) after my changes at CITEL": "qualité des réponses RAG sur 5 (notée par LLM) après mes changements chez CITEL",
+  "LLM-judge scores from my RAG evaluation pipeline": "notes de juges LLM issues de mon pipeline d'évaluation RAG",
+  "languages: French, Spanish, English, Turkish, Portuguese": "langues : français, espagnol, anglais, turc, portugais",
+  "About me": "À propos de moi",
+  "I'm a Computer Science senior at UC Berkeley. The part of building AI I enjoy most is the part people often skip: checking whether it actually works. At CITEL in Paris that meant building the evaluation pipeline for an enterprise RAG system. At Berkeley it means testing an open-source AI tutor that real courses depend on.": "Je suis en dernière année d'informatique à UC Berkeley. Ce que je préfère dans la construction de l'IA, c'est l'étape que beaucoup négligent : vérifier que ça marche vraiment. Chez CITEL à Paris, cela voulait dire construire le pipeline d'évaluation d'un système RAG d'entreprise. À Berkeley, cela veut dire tester un tuteur IA open source dont de vrais cours dépendent.",
+  "I was born in Mexico, grew up in Istanbul, went to French schools my whole life and have worked in Paris, so I speak French, Spanish, English, Turkish and Portuguese. Outside of code you'll find me scuba diving, skiing, swimming, traveling or playing board games.": "Je suis née au Mexique, j'ai grandi à Istanbul, j'ai toujours été scolarisée dans des écoles françaises et j'ai travaillé à Paris, donc je parle français, espagnol, anglais, turc et portugais. En dehors du code, vous me trouverez en plongée, au ski, à la piscine, en voyage ou autour d'un jeu de société.",
+  "Based inBerkeley, CA": "<em class=\"fl\">Basée à</em><span>Berkeley, CA</span>",
+  "StudyingB.A. Computer Science, UC Berkeley, May 2027": "<em class=\"fl\">Études</em><span>Licence d'informatique, UC Berkeley, mai 2027</span>",
+  "InterestsAI evaluation · RAG · RL · Systems": "<em class=\"fl\">Centres d'intérêt</em><span>Évaluation de l'IA · RAG · RL · Systèmes</span>",
+  "Off the keyboardScuba diving · Skiing · Swimming · Travel · Board games": "<em class=\"fl\">Loin du clavier</em><span>Plongée · Ski · Natation · Voyages · Jeux de société</span>",
+  "LanguagesFrench · Spanish · English · Turkish · Portuguese": "<em class=\"fl\">Langues</em><span>Français · Espagnol · Anglais · Turc · Portugais</span>",
+  "Which version of me?": "Quelle version de moi ?",
+  "My RAG project was about telling current facts from outdated ones. Here's the same idea applied to me: drag the slider and see what was true about me at each point, and what was already in the past.": "Mon projet RAG consistait à distinguer les faits actuels des faits dépassés. Voici la même idée appliquée à moi : faites glisser le curseur pour voir ce qui était vrai à chaque moment, et ce qui appartenait déjà au passé.",
+  "current then": "vrai à ce moment",
+  "in the past": "passé",
+  "Summer 2022": "Été 2022",
+  "Summer 2027": "Été 2027",
+  "← drag →": "← glisser →",
+  "True at this point": "Vrai à ce moment",
+  "Already in the past": "Déjà dans le passé",
+  "Experience": "Expérience",
+  "Fall 2026 – Present · Berkeley, CA": "Automne 2026 – aujourd'hui · Berkeley, CA",
+  "Undergraduate Research Assistant · UC Berkeley, Open Adaptive Tutor (OATutor)": "Assistante de recherche (licence) · <span class=\"org\">UC Berkeley, Open Adaptive Tutor (OATutor)</span>",
+  "Selected through URAP to join Prof. Zachary Pardos's team building an open-source AI adaptive tutoring system for college classrooms.": "Sélectionnée via URAP pour rejoindre l'équipe du Prof. Zachary Pardos, qui développe un système de tutorat adaptatif IA open source pour les cours universitaires.",
+  "Platform QA for a tutor serving live SJSU and OpenStax courses with 13,000+ problems: built a Python/Playwright pipeline that auto-submits reference answers and verifies grading and LaTeX rendering, and found about 170 answers the grader couldn't read.": "QA de la plateforme d'un tuteur utilisé dans de vrais cours de SJSU et OpenStax (plus de 13 000 problèmes) : pipeline Python/Playwright qui soumet automatiquement les réponses de référence, vérifie la notation et le rendu LaTeX, et a repéré environ 170 réponses que le correcteur ne pouvait pas lire.",
+  "Fixed 27 of those answers through pull requests, working with the development and content teams.": "Correction de 27 de ces réponses via des pull requests, avec les équipes de développement et de contenu.",
+  "Summer 2026 · Paris, France": "Été 2026 · Paris, France",
+  "Software Engineering Intern, AI / RAG Systems · CITEL": "Stagiaire en génie logiciel, IA / systèmes RAG · <span class=\"org\">CITEL</span>",
+  "Implemented LLM-assisted document classification and metadata-aware reranking for an enterprise RAG system (Groovy, Grails, Taack, LangChain4j).": "Mise en place d'une classification de documents assistée par LLM et d'un reranking basé sur les métadonnées pour un système RAG d'entreprise (Groovy, Grails, Taack, LangChain4j).",
+  "Added configurable RAG controls for embedding models, chunking, classifiers, similarity thresholds and reranked retrieval.": "Ajout de réglages RAG configurables : modèles d'embedding, découpage, classifieurs, seuils de similarité et recherche avec reranking.",
+  "Designed a 50-question golden set and built an automated evaluation pipeline (Geb/Selenium, Python) across models, prompts and retrieval modes: 3,000 answers and 9,000 LLM-judge scores. Average judged quality rose from 2.5 to 4 out of 5.": "Conception d'un jeu de référence de 50 questions et d'un pipeline d'évaluation automatisé (Geb/Selenium, Python) couvrant modèles, prompts et modes de recherche : 3 000 réponses et 9 000 notes de juges LLM. La qualité moyenne notée est passée de 2,5 à 4 sur 5.",
+  "Found that wrong labels came from stale metadata left in Postgres after reindexing, re-embedded the data and verified the fix.": "Identification de la cause d'étiquettes erronées (métadonnées obsolètes restées dans Postgres après réindexation), recalcul des embeddings et vérification de la correction.",
+  "Integrated PostgreSQL/pgvector semantic retrieval and tested local embedding and chat models through Ollama.": "Intégration de la recherche sémantique PostgreSQL/pgvector et tests de modèles d'embedding et de chat locaux via Ollama.",
+  "Summer 2025 · Paris, France": "Été 2025 · Paris, France",
+  "Software Engineering Intern, Taack Framework · CITEL": "Stagiaire en génie logiciel, framework Taack · <span class=\"org\">CITEL</span>",
+  "Built a full-stack library app in Taack/Grails with admin and user roles, rentals, returns and rental history.": "Développement d'une application de bibliothèque full-stack en Taack/Grails avec rôles administrateur et utilisateur, emprunts, retours et historique.",
+  "Wrote step-by-step GitHub project skeletons and docs so new developers could learn the framework.": "Rédaction de squelettes de projets GitHub et d'une documentation pas à pas pour que de nouveaux développeurs apprennent le framework.",
+  "Feb 2023 – Aug 2023 · Istanbul, Turkey": "Févr. 2023 – août 2023 · Istanbul, Turquie",
+  "Startup Intern · First Batch": "Stagiaire en startup · <span class=\"org\">First Batch</span>",
+  "Supported a startup building decentralized workloads for AI training, mapping developer and partnership channels.": "Soutien à une startup développant des charges de travail décentralisées pour l'entraînement d'IA, en cartographiant les canaux développeurs et partenariats.",
+  "Summer 2022 · Istanbul, Turkey": "Été 2022 · Istanbul, Turquie",
+  "Software Engineering Intern · Solvoyo": "Stagiaire en génie logiciel · <span class=\"org\">Solvoyo</span>",
+  "Improved web and UI features of supply-chain software used by Unilever, P&G and Schneider Electric.": "Amélioration de fonctionnalités web et d'interface d'un logiciel de supply chain utilisé par Unilever, P&amp;G et Schneider Electric.",
+  "Things I've built": "Ce que j'ai construit",
+  "I write up each project like an experiment: the question, what I built, what happened, and what I learned.": "Je présente chaque projet comme une expérience : la question, ce que j'ai construit, ce qui s'est passé et ce que j'en ai appris.",
+  "ENTERPRISE RAG · CITEL, PARIS · SUMMER 2026 · 7 WEEKS": "RAG D'ENTREPRISE · CITEL, PARIS · ÉTÉ 2026 · 7 SEMAINES",
+  "Enterprise RAG system and evaluation pipeline": "Système RAG d'entreprise et pipeline d'évaluation",
+  "Question": "Question",
+  "What I built": "Ce que j'ai construit",
+  "Result": "Résultat",
+  "Lesson": "Leçon",
+  "Goal": "Objectif",
+  "Of all the options for an enterprise RAG over private documents (embedding models, chat models, chunk sizes, prompts, classification, reranking), which ones measurably improve answer quality?": "Parmi toutes les options d'un RAG d'entreprise sur des documents privés (modèles d'embedding, modèles de chat, taille des chunks, prompts, classification, reranking), lesquelles améliorent la qualité des réponses de façon mesurable ?",
+  "Document classification, metadata-aware reranking and configurable retrieval on top of an existing RAG (Postgres with vector search). Then an evaluation pipeline from scratch: a 50-question golden set, every combination of settings tested, each answer scored by three LLM judges, and analysis in Jupyter to decide what to keep.": "Classification de documents, reranking basé sur les métadonnées et recherche configurable sur un RAG existant (Postgres avec recherche vectorielle). Puis un pipeline d'évaluation créé de zéro : un jeu de référence de 50 questions, toutes les combinaisons de réglages testées, chaque réponse notée par trois juges LLM, et une analyse dans Jupyter pour décider quoi garder.",
+  "3,000 answers and 9,000 judge scores, in 7 weeks. Swapping the embedding model raised average answer quality from 2.5 to 3.5 out of 5, and reranking plus classification raised it to 4 (LLM-judge scores).": "<strong>3 000 réponses et 9 000 notes de juges, en 7 semaines.</strong> Changer de modèle d'embedding a fait passer la qualité moyenne des réponses de <strong>2,5 à 3,5 sur 5</strong>, et le reranking avec la classification l'a portée à <strong>4</strong> (notes de juges LLM).",
+  "The RAG kept showing labels that no longer existed, always the same ones, so it wasn't hallucination. Old labels were stored beside each chunk's embedding and reindexing didn't clear them. I re-embedded and verified every new row. Consistent wrong outputs point to the data, not the model.": "Le RAG affichait des étiquettes qui n'existaient plus, toujours les mêmes, donc ce n'était pas une hallucination. Les anciennes étiquettes étaient stockées à côté de l'embedding de chaque chunk et la réindexation ne les effaçait pas. J'ai recalculé les embeddings et vérifié chaque nouvelle ligne. Quand les erreurs se répètent à l'identique, il faut regarder les données, pas le modèle.",
+  "Internal company project": "Projet interne à l'entreprise",
+  "OPEN SOURCE · EDTECH · FALL 2026": "OPEN SOURCE · EDTECH · AUTOMNE 2026",
+  "OATutor platform QA": "QA de la plateforme OATutor",
+  "Does every problem in a live tutor actually grade correctly?": "Chaque problème d'un tuteur en service est-il vraiment noté correctement ?",
+  "A Python/Playwright pipeline that auto-submits reference answers and checks grading and LaTeX rendering across 13,000+ problems used in live SJSU and OpenStax courses.": "Un pipeline Python/Playwright qui soumet automatiquement les réponses de référence et vérifie la notation et le rendu LaTeX sur plus de 13 000 problèmes utilisés dans de vrais cours de SJSU et OpenStax.",
+  "It flagged about 170 answers the grader couldn't read. I fixed 27 through pull requests.": "Il a signalé <strong>environ 170 réponses</strong> que le correcteur ne pouvait pas lire. J'en ai corrigé <strong>27</strong> via des pull requests.",
+  "FULL STACK · CITEL, PARIS · SUMMER 2025": "FULL STACK · CITEL, PARIS · ÉTÉ 2025",
+  "Book Library app & Taack tutorials": "Application de bibliothèque et tutoriels Taack",
+  "Help new developers learn the Taack framework by building something real.": "Aider de nouveaux développeurs à apprendre le framework Taack en construisant quelque chose de concret.",
+  "A full-stack library app in Taack/Grails with admin and user roles, book copies, rentals, returns and rental history.": "Une application de bibliothèque full-stack en Taack/Grails avec rôles administrateur et utilisateur, exemplaires, emprunts, retours et historique des emprunts.",
+  "Published step-by-step GitHub project skeletons and docs so developers can build each stage themselves.": "Publication de squelettes de projets GitHub et d'une documentation pas à pas pour que les développeurs construisent chaque étape eux-mêmes.",
+  "AI · RAG · FALL 2026": "IA · RAG · AUTOMNE 2026",
+  "\"Which version of me does the AI believe?\"": "« Quelle version de moi l'IA croit-elle ? »",
+  "When my own documents contradict each other over time, which version does an AI believe?": "Quand mes propres documents se contredisent au fil du temps, quelle version une IA croit-elle ?",
+  "Labeling document versions cut outdated answers from 36% to 8% at about a quarter of the cost, across 300 runs.": "Étiqueter les versions des documents a fait passer les réponses dépassées de <strong>36 % à 8 %</strong>, pour <strong>environ un quart du coût</strong>, sur 300 exécutions.",
+  "Code →": "Code →",
+  "Results chart →": "Graphique des résultats →",
+  "Relevant coursework (UC Berkeley):": "Cours suivis (UC Berkeley) :",
+  "Spring 2027:": "Printemps 2027 :",
+  "Coursework projects (UC Berkeley):": "Projets de cours (UC Berkeley) :",
+  "Secure encrypted file sharing (CS 161, Go) · RookieDB relational database (CS 186, Java)": "Partage de fichiers chiffré et sécurisé (CS 161, Go) · RookieDB, base de données relationnelle (CS 186, Java)",
+  "Leadership & community": "Leadership et engagement",
+  "Board Member · Open Computing Facility (OCF)": "Membre du bureau · <span class=\"org\">Open Computing Facility (OCF)</span>",
+  "Berkeley's student-run computing group, where I'm learning how Linux servers, networking and containers fit together.": "Le groupe informatique géré par les étudiants de Berkeley, où j'apprends comment serveurs Linux, réseaux et conteneurs s'articulent.",
+  "Technology Board Member · Brazilian Student Association (BRASA)": "Membre du bureau technologique · <span class=\"org\">Brazilian Student Association (BRASA)</span>",
+  "Built and maintained the club's public website and improved its accessibility.": "J'ai créé et maintenu le site public de l'association et amélioré son accessibilité.",
+  "May 2023 – Aug 2023": "Mai 2023 – août 2023",
+  "Ambassador · HUB21": "Ambassadrice · <span class=\"org\">HUB21</span>",
+  "Ran workshops and webinars for aspiring programmers.": "Animation d'ateliers et de webinaires pour des programmeurs en herbe.",
+  "Toolbox": "Boîte à outils",
+  "Let's talk": "Parlons-en",
+  "I'm looking for new grad roles starting after May 2027 in software engineering and machine learning, especially at Bay Area startups. Email is the fastest way to reach me.": "Je cherche un poste de jeune diplômée à partir de mai 2027 en génie logiciel et en machine learning, idéalement dans une startup de la Bay Area. Le plus rapide pour me joindre, c'est par e-mail.",
+  "Built by Tiffanie Guichard": "Créé par Tiffanie Guichard",
+  "2.5 → 4": "2,5 → 4",
+  "9,000": "9 000"
+ },
+ "tr": {
+  "about": "hakkımda",
+  "time travel": "zamanda yolculuk",
+  "experience": "deneyim",
+  "projects": "projeler",
+  "community": "topluluk",
+  "skills": "yetenekler",
+  "contact": "iletişim",
+  "// 01. about": "// 01. hakkımda",
+  "// 02. time travel": "// 02. zamanda yolculuk",
+  "// 03. experience": "// 03. deneyim",
+  "// 04. projects": "// 04. projeler",
+  "// 05. community": "// 05. topluluk",
+  "// 06. skills": "// 06. yetenekler",
+  "// 07. contact": "// 07. iletişim",
+  "Open to 2027 new grad roles · SWE / ML · Bay Area": "<span class=\"dot\"></span> 2027 yeni mezun pozisyonlarına açığım · SWE / ML · Bay Area",
+  "Hi, I'm Tiffanie Guichard. I build AI systems and test them for real.": "Merhaba, ben Tiffanie Guichard.<br /><span class=\"grad\">Yapay zekâ sistemleri</span> geliştiriyor ve onları gerçek koşullarda test ediyorum.",
+  "I'm a Berkeley CS senior who loves understanding how AI works and building tools that make hard things clearer for real people. Raised between Mexico, Turkey and French classrooms. Graduating May 2027.": "Yapay zekânın nasıl çalıştığını anlamayı ve zor şeyleri gerçek insanlar için daha anlaşılır kılan araçlar geliştirmeyi seven, Berkeley'de son sınıf bir bilgisayar bilimi öğrencisiyim. Meksika, Türkiye ve Fransız okulları arasında büyüdüm. Mayıs 2027'de mezun oluyorum.",
+  "See my work": "Çalışmalarımı gör",
+  "Resume ↓": "Özgeçmiş ↓",
+  "GPA, B.A. Computer Science, UC Berkeley": "Not ortalaması (GPA), Bilgisayar Bilimi lisansı, UC Berkeley",
+  "RAG answer quality out of 5 (LLM-judged) after my changes at CITEL": "CITEL'deki değişikliklerimden sonra 5 üzerinden RAG cevap kalitesi (LLM değerlendirmesi)",
+  "LLM-judge scores from my RAG evaluation pipeline": "RAG değerlendirme pipeline'ımdan LLM hakem puanı",
+  "languages: French, Spanish, English, Turkish, Portuguese": "dil: Fransızca, İspanyolca, İngilizce, Türkçe, Portekizce",
+  "About me": "Hakkımda",
+  "I'm a Computer Science senior at UC Berkeley. The part of building AI I enjoy most is the part people often skip: checking whether it actually works. At CITEL in Paris that meant building the evaluation pipeline for an enterprise RAG system. At Berkeley it means testing an open-source AI tutor that real courses depend on.": "UC Berkeley'de son sınıf bilgisayar bilimi öğrencisiyim. Yapay zekâ geliştirmenin en sevdiğim kısmı, çoğu kişinin atladığı kısım: gerçekten çalışıp çalışmadığını kontrol etmek. Paris'teki CITEL'de bu, kurumsal bir RAG sistemi için değerlendirme pipeline'ı kurmak demekti. Berkeley'de ise gerçek derslerin dayandığı açık kaynaklı bir yapay zekâ öğretmenini test etmek demek.",
+  "I was born in Mexico, grew up in Istanbul, went to French schools my whole life and have worked in Paris, so I speak French, Spanish, English, Turkish and Portuguese. Outside of code you'll find me scuba diving, skiing, swimming, traveling or playing board games.": "Meksika'da doğdum, İstanbul'da büyüdüm, hayatım boyunca Fransız okullarında okudum ve Paris'te çalıştım; bu yüzden Fransızca, İspanyolca, İngilizce, Türkçe ve Portekizce konuşuyorum. Kod dışında beni tüplü dalışta, kayakta, yüzerken, seyahatte ya da kutu oyunu oynarken bulabilirsiniz.",
+  "Based inBerkeley, CA": "<em class=\"fl\">Konum</em><span>Berkeley, CA</span>",
+  "StudyingB.A. Computer Science, UC Berkeley, May 2027": "<em class=\"fl\">Eğitim</em><span>Bilgisayar Bilimi lisansı, UC Berkeley, Mayıs 2027</span>",
+  "InterestsAI evaluation · RAG · RL · Systems": "<em class=\"fl\">İlgi alanları</em><span>Yapay zekâ değerlendirmesi · RAG · RL · Sistemler</span>",
+  "Off the keyboardScuba diving · Skiing · Swimming · Travel · Board games": "<em class=\"fl\">Klavye dışında</em><span>Tüplü dalış · Kayak · Yüzme · Seyahat · Kutu oyunları</span>",
+  "LanguagesFrench · Spanish · English · Turkish · Portuguese": "<em class=\"fl\">Diller</em><span>Fransızca · İspanyolca · İngilizce · Türkçe · Portekizce</span>",
+  "Which version of me?": "Benim hangi versiyonum?",
+  "My RAG project was about telling current facts from outdated ones. Here's the same idea applied to me: drag the slider and see what was true about me at each point, and what was already in the past.": "RAG projem güncel bilgileri eskimiş olanlardan ayırmakla ilgiliydi. İşte aynı fikrin bana uygulanmış hâli: kaydırıcıyı sürükleyin ve her noktada benim hakkımda neyin doğru olduğunu, neyin çoktan geçmişte kaldığını görün.",
+  "current then": "o an geçerli",
+  "in the past": "geçmişte",
+  "Summer 2022": "Yaz 2022",
+  "Summer 2027": "Yaz 2027",
+  "← drag →": "← sürükle →",
+  "True at this point": "Bu noktada doğru",
+  "Already in the past": "Çoktan geçmişte",
+  "Experience": "Deneyim",
+  "Fall 2026 – Present · Berkeley, CA": "Güz 2026 – Günümüz · Berkeley, CA",
+  "Undergraduate Research Assistant · UC Berkeley, Open Adaptive Tutor (OATutor)": "Lisans Araştırma Asistanı · <span class=\"org\">UC Berkeley, Open Adaptive Tutor (OATutor)</span>",
+  "Selected through URAP to join Prof. Zachary Pardos's team building an open-source AI adaptive tutoring system for college classrooms.": "URAP aracılığıyla, üniversite dersleri için açık kaynaklı bir yapay zekâ uyarlanabilir öğretim sistemi geliştiren Prof. Zachary Pardos'un ekibine seçildim.",
+  "Platform QA for a tutor serving live SJSU and OpenStax courses with 13,000+ problems: built a Python/Playwright pipeline that auto-submits reference answers and verifies grading and LaTeX rendering, and found about 170 answers the grader couldn't read.": "Gerçek SJSU ve OpenStax derslerinde 13.000'den fazla problemle kullanılan bir eğitim platformu için QA: referans cevapları otomatik gönderen, notlandırmayı ve LaTeX görüntülemesini doğrulayan bir Python/Playwright pipeline'ı kurdum. Bu pipeline, otomatik değerlendiricinin okuyamadığı yaklaşık 170 cevabı tespit etti.",
+  "Fixed 27 of those answers through pull requests, working with the development and content teams.": "Geliştirme ve içerik ekipleriyle birlikte bu cevaplardan 27'sini pull request'lerle düzelttim.",
+  "Summer 2026 · Paris, France": "Yaz 2026 · Paris, Fransa",
+  "Software Engineering Intern, AI / RAG Systems · CITEL": "Yazılım Mühendisliği Stajyeri, Yapay Zekâ / RAG Sistemleri · <span class=\"org\">CITEL</span>",
+  "Implemented LLM-assisted document classification and metadata-aware reranking for an enterprise RAG system (Groovy, Grails, Taack, LangChain4j).": "Kurumsal bir RAG sistemi için LLM destekli doküman sınıflandırma ve metadata tabanlı yeniden sıralama geliştirdim (Groovy, Grails, Taack, LangChain4j).",
+  "Added configurable RAG controls for embedding models, chunking, classifiers, similarity thresholds and reranked retrieval.": "Embedding modelleri, parçalama, sınıflandırıcılar, benzerlik eşikleri ve yeniden sıralamalı arama için ayarlanabilir RAG kontrolleri ekledim.",
+  "Designed a 50-question golden set and built an automated evaluation pipeline (Geb/Selenium, Python) across models, prompts and retrieval modes: 3,000 answers and 9,000 LLM-judge scores. Average judged quality rose from 2.5 to 4 out of 5.": "50 soruluk bir altın set tasarladım ve modeller, promptlar ve arama modları genelinde otomatik bir değerlendirme pipeline'ı kurdum (Geb/Selenium, Python): 3.000 cevap ve 9.000 LLM hakem puanı. Ortalama kalite puanı 5 üzerinden 2,5'ten 4'e çıktı.",
+  "Found that wrong labels came from stale metadata left in Postgres after reindexing, re-embedded the data and verified the fix.": "Hatalı etiketlerin yeniden indekslemeden sonra Postgres'te kalan eski metadata'dan geldiğini buldum; verileri yeniden embed ettim ve düzeltmeyi doğruladım.",
+  "Integrated PostgreSQL/pgvector semantic retrieval and tested local embedding and chat models through Ollama.": "PostgreSQL/pgvector anlamsal aramayı entegre ettim ve Ollama üzerinden yerel embedding ve sohbet modellerini test ettim.",
+  "Summer 2025 · Paris, France": "Yaz 2025 · Paris, Fransa",
+  "Software Engineering Intern, Taack Framework · CITEL": "Yazılım Mühendisliği Stajyeri, Taack Framework · <span class=\"org\">CITEL</span>",
+  "Built a full-stack library app in Taack/Grails with admin and user roles, rentals, returns and rental history.": "Taack/Grails ile yönetici ve kullanıcı rolleri, ödünç alma, iade ve ödünç geçmişi olan full-stack bir kütüphane uygulaması geliştirdim.",
+  "Wrote step-by-step GitHub project skeletons and docs so new developers could learn the framework.": "Yeni geliştiricilerin framework'ü öğrenebilmesi için adım adım GitHub proje iskeletleri ve dokümantasyon yazdım.",
+  "Feb 2023 – Aug 2023 · Istanbul, Turkey": "Şub 2023 – Ağu 2023 · İstanbul, Türkiye",
+  "Startup Intern · First Batch": "Girişim Stajyeri · <span class=\"org\">First Batch</span>",
+  "Supported a startup building decentralized workloads for AI training, mapping developer and partnership channels.": "Yapay zekâ eğitimi için merkeziyetsiz iş yükleri geliştiren bir girişimde geliştirici ve ortaklık kanallarını haritalandırdım.",
+  "Summer 2022 · Istanbul, Turkey": "Yaz 2022 · İstanbul, Türkiye",
+  "Software Engineering Intern · Solvoyo": "Yazılım Mühendisliği Stajyeri · <span class=\"org\">Solvoyo</span>",
+  "Improved web and UI features of supply-chain software used by Unilever, P&G and Schneider Electric.": "Unilever, P&amp;G ve Schneider Electric tarafından kullanılan tedarik zinciri yazılımının web ve arayüz özelliklerini geliştirdim.",
+  "Things I've built": "Geliştirdiklerim",
+  "I write up each project like an experiment: the question, what I built, what happened, and what I learned.": "Her projeyi bir deney gibi anlatıyorum: soru, ne geliştirdiğim, ne olduğu ve ne öğrendiğim.",
+  "ENTERPRISE RAG · CITEL, PARIS · SUMMER 2026 · 7 WEEKS": "KURUMSAL RAG · CITEL, PARİS · YAZ 2026 · 7 HAFTA",
+  "Enterprise RAG system and evaluation pipeline": "Kurumsal RAG sistemi ve değerlendirme pipeline'ı",
+  "Question": "Soru",
+  "What I built": "Ne geliştirdim",
+  "Result": "Sonuç",
+  "Lesson": "Çıkarım",
+  "Goal": "Amaç",
+  "Of all the options for an enterprise RAG over private documents (embedding models, chat models, chunk sizes, prompts, classification, reranking), which ones measurably improve answer quality?": "Özel dokümanlar üzerinde çalışan kurumsal bir RAG'deki tüm seçeneklerden (embedding modelleri, sohbet modelleri, parça boyutları, promptlar, sınıflandırma, yeniden sıralama) hangileri cevap kalitesini ölçülebilir şekilde artırıyor?",
+  "Document classification, metadata-aware reranking and configurable retrieval on top of an existing RAG (Postgres with vector search). Then an evaluation pipeline from scratch: a 50-question golden set, every combination of settings tested, each answer scored by three LLM judges, and analysis in Jupyter to decide what to keep.": "Mevcut bir RAG'in (vektör aramalı Postgres) üzerine doküman sınıflandırma, metadata tabanlı yeniden sıralama ve ayarlanabilir arama. Ardından sıfırdan bir değerlendirme pipeline'ı: 50 soruluk altın set, tüm ayar kombinasyonlarının testi, her cevabın üç LLM hakem tarafından puanlanması ve neyin kalacağına karar vermek için Jupyter'da analiz.",
+  "3,000 answers and 9,000 judge scores, in 7 weeks. Swapping the embedding model raised average answer quality from 2.5 to 3.5 out of 5, and reranking plus classification raised it to 4 (LLM-judge scores).": "<strong>7 haftada 3.000 cevap ve 9.000 hakem puanı.</strong> Embedding modelini değiştirmek ortalama cevap kalitesini <strong>5 üzerinden 2,5'ten 3,5'e</strong>, yeniden sıralama ve sınıflandırma ise <strong>4'e</strong> çıkardı (LLM hakem puanları).",
+  "The RAG kept showing labels that no longer existed, always the same ones, so it wasn't hallucination. Old labels were stored beside each chunk's embedding and reindexing didn't clear them. I re-embedded and verified every new row. Consistent wrong outputs point to the data, not the model.": "RAG artık var olmayan etiketleri gösterip duruyordu, hep aynılarını; yani bu bir halüsinasyon değildi. Eski etiketler her parçanın embedding'inin yanında saklanıyordu ve yeniden indeksleme onları silmiyordu. Verileri yeniden embed ettim ve her yeni satırı doğruladım. Hep aynı şekilde hatalı çıktılar modeli değil, veriyi işaret eder.",
+  "Internal company project": "Şirket içi proje",
+  "OPEN SOURCE · EDTECH · FALL 2026": "AÇIK KAYNAK · EĞİTİM TEKNOLOJİSİ · GÜZ 2026",
+  "OATutor platform QA": "OATutor platform QA",
+  "Does every problem in a live tutor actually grade correctly?": "Canlı bir eğitim platformundaki her problem gerçekten doğru notlandırılıyor mu?",
+  "A Python/Playwright pipeline that auto-submits reference answers and checks grading and LaTeX rendering across 13,000+ problems used in live SJSU and OpenStax courses.": "Gerçek SJSU ve OpenStax derslerinde kullanılan 13.000'den fazla problemde referans cevapları otomatik gönderen, notlandırmayı ve LaTeX görüntülemesini kontrol eden bir Python/Playwright pipeline'ı.",
+  "It flagged about 170 answers the grader couldn't read. I fixed 27 through pull requests.": "Otomatik değerlendiricinin okuyamadığı <strong>yaklaşık 170 cevabı</strong> işaretledi. Bunların <strong>27</strong> tanesini pull request'lerle düzelttim.",
+  "FULL STACK · CITEL, PARIS · SUMMER 2025": "FULL STACK · CITEL, PARİS · YAZ 2025",
+  "Book Library app & Taack tutorials": "Kütüphane uygulaması ve Taack eğitimleri",
+  "Help new developers learn the Taack framework by building something real.": "Yeni geliştiricilerin gerçek bir şey inşa ederek Taack framework'ünü öğrenmesine yardımcı olmak.",
+  "A full-stack library app in Taack/Grails with admin and user roles, book copies, rentals, returns and rental history.": "Taack/Grails ile yönetici ve kullanıcı rolleri, kitap kopyaları, ödünç alma, iade ve ödünç geçmişi olan full-stack bir kütüphane uygulaması.",
+  "Published step-by-step GitHub project skeletons and docs so developers can build each stage themselves.": "Geliştiricilerin her aşamayı kendileri inşa edebilmesi için adım adım GitHub proje iskeletleri ve dokümantasyon yayımladım.",
+  "AI · RAG · FALL 2026": "YAPAY ZEKÂ · RAG · GÜZ 2026",
+  "\"Which version of me does the AI believe?\"": "\"Yapay zekâ benim hangi versiyonuma inanıyor?\"",
+  "When my own documents contradict each other over time, which version does an AI believe?": "Kendi dokümanlarım zamanla birbiriyle çeliştiğinde, bir yapay zekâ hangi versiyona inanıyor?",
+  "Labeling document versions cut outdated answers from 36% to 8% at about a quarter of the cost, across 300 runs.": "Doküman versiyonlarını etiketlemek, 300 çalıştırmada eskimiş cevapları <strong>%36'dan %8'e</strong> düşürdü, hem de <strong>maliyetin yaklaşık dörtte biriyle</strong>.",
+  "Code →": "Kod →",
+  "Results chart →": "Sonuç grafiği →",
+  "Relevant coursework (UC Berkeley):": "İlgili dersler (UC Berkeley):",
+  "Spring 2027:": "Bahar 2027:",
+  "Coursework projects (UC Berkeley):": "Ders projeleri (UC Berkeley):",
+  "Secure encrypted file sharing (CS 161, Go) · RookieDB relational database (CS 186, Java)": "Güvenli şifreli dosya paylaşımı (CS 161, Go) · RookieDB ilişkisel veritabanı (CS 186, Java)",
+  "Leadership & community": "Liderlik ve topluluk",
+  "Board Member · Open Computing Facility (OCF)": "Yönetim Kurulu Üyesi · <span class=\"org\">Open Computing Facility (OCF)</span>",
+  "Berkeley's student-run computing group, where I'm learning how Linux servers, networking and containers fit together.": "Berkeley'nin öğrenciler tarafından yönetilen bilişim topluluğu; burada Linux sunucularının, ağların ve container'ların birlikte nasıl çalıştığını öğreniyorum.",
+  "Technology Board Member · Brazilian Student Association (BRASA)": "Teknoloji Kurulu Üyesi · <span class=\"org\">Brazilian Student Association (BRASA)</span>",
+  "Built and maintained the club's public website and improved its accessibility.": "Kulübün herkese açık web sitesini geliştirip yönettim ve erişilebilirliğini artırdım.",
+  "May 2023 – Aug 2023": "May 2023 – Ağu 2023",
+  "Ambassador · HUB21": "Elçi · <span class=\"org\">HUB21</span>",
+  "Ran workshops and webinars for aspiring programmers.": "Programcı adayları için atölyeler ve web seminerleri düzenledim.",
+  "Toolbox": "Araç kutusu",
+  "Let's talk": "Konuşalım",
+  "I'm looking for new grad roles starting after May 2027 in software engineering and machine learning, especially at Bay Area startups. Email is the fastest way to reach me.": "Mayıs 2027'den itibaren yazılım mühendisliği ve makine öğrenmesi alanında, tercihen Bay Area'daki girişimlerde yeni mezun pozisyonları arıyorum. Bana ulaşmanın en hızlı yolu e-posta.",
+  "Built by Tiffanie Guichard": "Tiffanie Guichard tarafından yapıldı",
+  "2.5 → 4": "2,5 → 4",
+  "9,000": "9.000"
+ },
+ "es": {
+  "about": "sobre mí",
+  "time travel": "viaje en el tiempo",
+  "experience": "experiencia",
+  "projects": "proyectos",
+  "community": "comunidad",
+  "skills": "habilidades",
+  "contact": "contacto",
+  "// 01. about": "// 01. sobre mí",
+  "// 02. time travel": "// 02. viaje en el tiempo",
+  "// 03. experience": "// 03. experiencia",
+  "// 04. projects": "// 04. proyectos",
+  "// 05. community": "// 05. comunidad",
+  "// 06. skills": "// 06. habilidades",
+  "// 07. contact": "// 07. contacto",
+  "Open to 2027 new grad roles · SWE / ML · Bay Area": "<span class=\"dot\"></span> Abierta a puestos de recién graduada 2027 · SWE / ML · Bay Area",
+  "Hi, I'm Tiffanie Guichard. I build AI systems and test them for real.": "Hola, soy Tiffanie Guichard.<br />Construyo <span class=\"grad\">sistemas de IA</span> y los pongo a prueba de verdad.",
+  "I'm a Berkeley CS senior who loves understanding how AI works and building tools that make hard things clearer for real people. Raised between Mexico, Turkey and French classrooms. Graduating May 2027.": "Soy estudiante de último año de Ciencias de la Computación en Berkeley. Me encanta entender cómo funciona la IA y crear herramientas que hagan más claras las cosas difíciles para personas reales. Crecí entre México, Turquía y aulas francesas. Me gradúo en mayo de 2027.",
+  "See my work": "Ver mi trabajo",
+  "Resume ↓": "CV ↓",
+  "GPA, B.A. Computer Science, UC Berkeley": "Promedio (GPA), licenciatura en Ciencias de la Computación, UC Berkeley",
+  "RAG answer quality out of 5 (LLM-judged) after my changes at CITEL": "calidad de las respuestas RAG sobre 5 (evaluada por LLM) tras mis cambios en CITEL",
+  "LLM-judge scores from my RAG evaluation pipeline": "puntuaciones de jueces LLM de mi pipeline de evaluación RAG",
+  "languages: French, Spanish, English, Turkish, Portuguese": "idiomas: francés, español, inglés, turco, portugués",
+  "About me": "Sobre mí",
+  "I'm a Computer Science senior at UC Berkeley. The part of building AI I enjoy most is the part people often skip: checking whether it actually works. At CITEL in Paris that meant building the evaluation pipeline for an enterprise RAG system. At Berkeley it means testing an open-source AI tutor that real courses depend on.": "Estoy en último año de Ciencias de la Computación en UC Berkeley. Lo que más disfruto de construir IA es la parte que muchos se saltan: comprobar que de verdad funciona. En CITEL, en París, eso significó construir el pipeline de evaluación de un sistema RAG empresarial. En Berkeley significa probar un tutor de IA de código abierto del que dependen cursos reales.",
+  "I was born in Mexico, grew up in Istanbul, went to French schools my whole life and have worked in Paris, so I speak French, Spanish, English, Turkish and Portuguese. Outside of code you'll find me scuba diving, skiing, swimming, traveling or playing board games.": "Nací en México, crecí en Estambul, estudié toda mi vida en colegios franceses y he trabajado en París, así que hablo francés, español, inglés, turco y portugués. Fuera del código me encontrarás buceando, esquiando, nadando, viajando o jugando juegos de mesa.",
+  "Based inBerkeley, CA": "<em class=\"fl\">Vivo en</em><span>Berkeley, CA</span>",
+  "StudyingB.A. Computer Science, UC Berkeley, May 2027": "<em class=\"fl\">Estudios</em><span>Licenciatura en Ciencias de la Computación, UC Berkeley, mayo 2027</span>",
+  "InterestsAI evaluation · RAG · RL · Systems": "<em class=\"fl\">Intereses</em><span>Evaluación de IA · RAG · RL · Sistemas</span>",
+  "Off the keyboardScuba diving · Skiing · Swimming · Travel · Board games": "<em class=\"fl\">Fuera del teclado</em><span>Buceo · Esquí · Natación · Viajes · Juegos de mesa</span>",
+  "LanguagesFrench · Spanish · English · Turkish · Portuguese": "<em class=\"fl\">Idiomas</em><span>Francés · Español · Inglés · Turco · Portugués</span>",
+  "Which version of me?": "¿Qué versión de mí?",
+  "My RAG project was about telling current facts from outdated ones. Here's the same idea applied to me: drag the slider and see what was true about me at each point, and what was already in the past.": "Mi proyecto RAG trataba de distinguir los datos actuales de los desactualizados. Aquí está la misma idea aplicada a mí: arrastra el control y mira qué era cierto sobre mí en cada momento y qué ya había quedado en el pasado.",
+  "current then": "vigente entonces",
+  "in the past": "en el pasado",
+  "Summer 2022": "Verano 2022",
+  "Summer 2027": "Verano 2027",
+  "← drag →": "← arrastra →",
+  "True at this point": "Cierto en este momento",
+  "Already in the past": "Ya en el pasado",
+  "Experience": "Experiencia",
+  "Fall 2026 – Present · Berkeley, CA": "Otoño 2026 – presente · Berkeley, CA",
+  "Undergraduate Research Assistant · UC Berkeley, Open Adaptive Tutor (OATutor)": "Asistente de investigación de pregrado · <span class=\"org\">UC Berkeley, Open Adaptive Tutor (OATutor)</span>",
+  "Selected through URAP to join Prof. Zachary Pardos's team building an open-source AI adaptive tutoring system for college classrooms.": "Seleccionada a través de URAP para unirme al equipo del Prof. Zachary Pardos, que desarrolla un sistema de tutoría adaptativa con IA de código abierto para clases universitarias.",
+  "Platform QA for a tutor serving live SJSU and OpenStax courses with 13,000+ problems: built a Python/Playwright pipeline that auto-submits reference answers and verifies grading and LaTeX rendering, and found about 170 answers the grader couldn't read.": "QA de la plataforma de un tutor usado en cursos reales de SJSU y OpenStax con más de 13.000 problemas: construí un pipeline en Python/Playwright que envía automáticamente las respuestas de referencia y verifica la calificación y el renderizado de LaTeX, y encontró unas 170 respuestas que el calificador no podía leer.",
+  "Fixed 27 of those answers through pull requests, working with the development and content teams.": "Corregí 27 de esas respuestas mediante pull requests, junto con los equipos de desarrollo y contenido.",
+  "Summer 2026 · Paris, France": "Verano 2026 · París, Francia",
+  "Software Engineering Intern, AI / RAG Systems · CITEL": "Pasante de ingeniería de software, IA / sistemas RAG · <span class=\"org\">CITEL</span>",
+  "Implemented LLM-assisted document classification and metadata-aware reranking for an enterprise RAG system (Groovy, Grails, Taack, LangChain4j).": "Implementé clasificación de documentos asistida por LLM y reranking basado en metadatos para un sistema RAG empresarial (Groovy, Grails, Taack, LangChain4j).",
+  "Added configurable RAG controls for embedding models, chunking, classifiers, similarity thresholds and reranked retrieval.": "Añadí controles RAG configurables para modelos de embedding, fragmentación, clasificadores, umbrales de similitud y recuperación con reranking.",
+  "Designed a 50-question golden set and built an automated evaluation pipeline (Geb/Selenium, Python) across models, prompts and retrieval modes: 3,000 answers and 9,000 LLM-judge scores. Average judged quality rose from 2.5 to 4 out of 5.": "Diseñé un conjunto de referencia de 50 preguntas y construí un pipeline de evaluación automatizado (Geb/Selenium, Python) con distintos modelos, prompts y modos de recuperación: 3.000 respuestas y 9.000 puntuaciones de jueces LLM. La calidad media evaluada subió de 2,5 a 4 sobre 5.",
+  "Found that wrong labels came from stale metadata left in Postgres after reindexing, re-embedded the data and verified the fix.": "Descubrí que las etiquetas erróneas venían de metadatos obsoletos que quedaban en Postgres tras reindexar; regeneré los embeddings y verifiqué la corrección.",
+  "Integrated PostgreSQL/pgvector semantic retrieval and tested local embedding and chat models through Ollama.": "Integré la búsqueda semántica con PostgreSQL/pgvector y probé modelos locales de embedding y chat con Ollama.",
+  "Summer 2025 · Paris, France": "Verano 2025 · París, Francia",
+  "Software Engineering Intern, Taack Framework · CITEL": "Pasante de ingeniería de software, framework Taack · <span class=\"org\">CITEL</span>",
+  "Built a full-stack library app in Taack/Grails with admin and user roles, rentals, returns and rental history.": "Construí una aplicación de biblioteca full-stack en Taack/Grails con roles de administrador y usuario, préstamos, devoluciones e historial.",
+  "Wrote step-by-step GitHub project skeletons and docs so new developers could learn the framework.": "Escribí esqueletos de proyectos en GitHub y documentación paso a paso para que nuevos desarrolladores aprendieran el framework.",
+  "Feb 2023 – Aug 2023 · Istanbul, Turkey": "Feb. 2023 – ago. 2023 · Estambul, Turquía",
+  "Startup Intern · First Batch": "Pasante en startup · <span class=\"org\">First Batch</span>",
+  "Supported a startup building decentralized workloads for AI training, mapping developer and partnership channels.": "Apoyé a una startup que desarrollaba cargas de trabajo descentralizadas para entrenar IA, mapeando canales de desarrolladores y alianzas.",
+  "Summer 2022 · Istanbul, Turkey": "Verano 2022 · Estambul, Turquía",
+  "Software Engineering Intern · Solvoyo": "Pasante de ingeniería de software · <span class=\"org\">Solvoyo</span>",
+  "Improved web and UI features of supply-chain software used by Unilever, P&G and Schneider Electric.": "Mejoré funciones web y de interfaz de un software de cadena de suministro usado por Unilever, P&amp;G y Schneider Electric.",
+  "Things I've built": "Lo que he construido",
+  "I write up each project like an experiment: the question, what I built, what happened, and what I learned.": "Presento cada proyecto como un experimento: la pregunta, lo que construí, lo que pasó y lo que aprendí.",
+  "ENTERPRISE RAG · CITEL, PARIS · SUMMER 2026 · 7 WEEKS": "RAG EMPRESARIAL · CITEL, PARÍS · VERANO 2026 · 7 SEMANAS",
+  "Enterprise RAG system and evaluation pipeline": "Sistema RAG empresarial y pipeline de evaluación",
+  "Question": "Pregunta",
+  "What I built": "Qué construí",
+  "Result": "Resultado",
+  "Lesson": "Lección",
+  "Goal": "Objetivo",
+  "Of all the options for an enterprise RAG over private documents (embedding models, chat models, chunk sizes, prompts, classification, reranking), which ones measurably improve answer quality?": "De todas las opciones de un RAG empresarial sobre documentos privados (modelos de embedding, modelos de chat, tamaño de fragmentos, prompts, clasificación, reranking), ¿cuáles mejoran de forma medible la calidad de las respuestas?",
+  "Document classification, metadata-aware reranking and configurable retrieval on top of an existing RAG (Postgres with vector search). Then an evaluation pipeline from scratch: a 50-question golden set, every combination of settings tested, each answer scored by three LLM judges, and analysis in Jupyter to decide what to keep.": "Clasificación de documentos, reranking basado en metadatos y recuperación configurable sobre un RAG existente (Postgres con búsqueda vectorial). Luego, un pipeline de evaluación desde cero: un conjunto de referencia de 50 preguntas, todas las combinaciones de ajustes probadas, cada respuesta puntuada por tres jueces LLM y un análisis en Jupyter para decidir qué conservar.",
+  "3,000 answers and 9,000 judge scores, in 7 weeks. Swapping the embedding model raised average answer quality from 2.5 to 3.5 out of 5, and reranking plus classification raised it to 4 (LLM-judge scores).": "<strong>3.000 respuestas y 9.000 puntuaciones de jueces, en 7 semanas.</strong> Cambiar el modelo de embedding subió la calidad media de las respuestas de <strong>2,5 a 3,5 sobre 5</strong>, y el reranking con clasificación la llevó a <strong>4</strong> (puntuaciones de jueces LLM).",
+  "The RAG kept showing labels that no longer existed, always the same ones, so it wasn't hallucination. Old labels were stored beside each chunk's embedding and reindexing didn't clear them. I re-embedded and verified every new row. Consistent wrong outputs point to the data, not the model.": "El RAG seguía mostrando etiquetas que ya no existían, siempre las mismas, así que no era una alucinación. Las etiquetas antiguas se guardaban junto al embedding de cada fragmento y reindexar no las borraba. Regeneré los embeddings y verifiqué cada fila nueva. Los errores consistentes apuntan a los datos, no al modelo.",
+  "Internal company project": "Proyecto interno de la empresa",
+  "OPEN SOURCE · EDTECH · FALL 2026": "CÓDIGO ABIERTO · EDTECH · OTOÑO 2026",
+  "OATutor platform QA": "QA de la plataforma OATutor",
+  "Does every problem in a live tutor actually grade correctly?": "¿Cada problema de un tutor en uso real se califica de verdad correctamente?",
+  "A Python/Playwright pipeline that auto-submits reference answers and checks grading and LaTeX rendering across 13,000+ problems used in live SJSU and OpenStax courses.": "Un pipeline en Python/Playwright que envía automáticamente las respuestas de referencia y comprueba la calificación y el renderizado de LaTeX en más de 13.000 problemas usados en cursos reales de SJSU y OpenStax.",
+  "It flagged about 170 answers the grader couldn't read. I fixed 27 through pull requests.": "Detectó <strong>unas 170 respuestas</strong> que el calificador no podía leer. Corregí <strong>27</strong> mediante pull requests.",
+  "FULL STACK · CITEL, PARIS · SUMMER 2025": "FULL STACK · CITEL, PARÍS · VERANO 2025",
+  "Book Library app & Taack tutorials": "App de biblioteca y tutoriales de Taack",
+  "Help new developers learn the Taack framework by building something real.": "Ayudar a nuevos desarrolladores a aprender el framework Taack construyendo algo real.",
+  "A full-stack library app in Taack/Grails with admin and user roles, book copies, rentals, returns and rental history.": "Una aplicación de biblioteca full-stack en Taack/Grails con roles de administrador y usuario, ejemplares, préstamos, devoluciones e historial de préstamos.",
+  "Published step-by-step GitHub project skeletons and docs so developers can build each stage themselves.": "Publiqué esqueletos de proyectos en GitHub y documentación paso a paso para que los desarrolladores construyan cada etapa por su cuenta.",
+  "AI · RAG · FALL 2026": "IA · RAG · OTOÑO 2026",
+  "\"Which version of me does the AI believe?\"": "\"¿Qué versión de mí cree la IA?\"",
+  "When my own documents contradict each other over time, which version does an AI believe?": "Cuando mis propios documentos se contradicen con el tiempo, ¿qué versión cree una IA?",
+  "Labeling document versions cut outdated answers from 36% to 8% at about a quarter of the cost, across 300 runs.": "Etiquetar las versiones de los documentos redujo las respuestas desactualizadas del <strong>36 % al 8 %</strong>, con <strong>alrededor de una cuarta parte del costo</strong>, en 300 ejecuciones.",
+  "Code →": "Código →",
+  "Results chart →": "Gráfico de resultados →",
+  "Relevant coursework (UC Berkeley):": "Cursos relevantes (UC Berkeley):",
+  "Spring 2027:": "Primavera 2027:",
+  "Coursework projects (UC Berkeley):": "Proyectos de curso (UC Berkeley):",
+  "Secure encrypted file sharing (CS 161, Go) · RookieDB relational database (CS 186, Java)": "Intercambio seguro de archivos cifrados (CS 161, Go) · RookieDB, base de datos relacional (CS 186, Java)",
+  "Leadership & community": "Liderazgo y comunidad",
+  "Board Member · Open Computing Facility (OCF)": "Miembro de la junta · <span class=\"org\">Open Computing Facility (OCF)</span>",
+  "Berkeley's student-run computing group, where I'm learning how Linux servers, networking and containers fit together.": "El grupo de informática gestionado por estudiantes de Berkeley, donde aprendo cómo encajan los servidores Linux, las redes y los contenedores.",
+  "Technology Board Member · Brazilian Student Association (BRASA)": "Miembro de la junta de tecnología · <span class=\"org\">Brazilian Student Association (BRASA)</span>",
+  "Built and maintained the club's public website and improved its accessibility.": "Construí y mantuve el sitio web público del club y mejoré su accesibilidad.",
+  "May 2023 – Aug 2023": "Mayo 2023 – ago. 2023",
+  "Ambassador · HUB21": "Embajadora · <span class=\"org\">HUB21</span>",
+  "Ran workshops and webinars for aspiring programmers.": "Organicé talleres y webinars para programadores principiantes.",
+  "Toolbox": "Caja de herramientas",
+  "Let's talk": "Hablemos",
+  "I'm looking for new grad roles starting after May 2027 in software engineering and machine learning, especially at Bay Area startups. Email is the fastest way to reach me.": "Busco puestos de recién graduada a partir de mayo de 2027 en ingeniería de software y machine learning, sobre todo en startups de la Bay Area. La forma más rápida de contactarme es por correo.",
+  "Built by Tiffanie Guichard": "Hecho por Tiffanie Guichard",
+  "2.5 → 4": "2,5 → 4",
+  "9,000": "9.000"
+ },
+ "pt": {
+  "about": "sobre mim",
+  "time travel": "viagem no tempo",
+  "experience": "experiência",
+  "projects": "projetos",
+  "community": "comunidade",
+  "skills": "habilidades",
+  "contact": "contato",
+  "// 01. about": "// 01. sobre mim",
+  "// 02. time travel": "// 02. viagem no tempo",
+  "// 03. experience": "// 03. experiência",
+  "// 04. projects": "// 04. projetos",
+  "// 05. community": "// 05. comunidade",
+  "// 06. skills": "// 06. habilidades",
+  "// 07. contact": "// 07. contato",
+  "Open to 2027 new grad roles · SWE / ML · Bay Area": "<span class=\"dot\"></span> Aberta a vagas de recém-formada 2027 · SWE / ML · Bay Area",
+  "Hi, I'm Tiffanie Guichard. I build AI systems and test them for real.": "Oi, eu sou a Tiffanie Guichard.<br />Eu construo <span class=\"grad\">sistemas de IA</span> e testo de verdade se eles funcionam.",
+  "I'm a Berkeley CS senior who loves understanding how AI works and building tools that make hard things clearer for real people. Raised between Mexico, Turkey and French classrooms. Graduating May 2027.": "Sou aluna do último ano de Ciência da Computação em Berkeley. Adoro entender como a IA funciona e criar ferramentas que tornam coisas difíceis mais claras para pessoas reais. Cresci entre o México, a Turquia e salas de aula francesas. Me formo em maio de 2027.",
+  "See my work": "Ver meu trabalho",
+  "Resume ↓": "Currículo ↓",
+  "GPA, B.A. Computer Science, UC Berkeley": "GPA, bacharelado em Ciência da Computação, UC Berkeley",
+  "RAG answer quality out of 5 (LLM-judged) after my changes at CITEL": "qualidade das respostas do RAG, numa escala de 5 (avaliada por LLM) depois das minhas mudanças na CITEL",
+  "LLM-judge scores from my RAG evaluation pipeline": "notas de juízes LLM do meu pipeline de avaliação de RAG",
+  "languages: French, Spanish, English, Turkish, Portuguese": "idiomas: francês, espanhol, inglês, turco, português",
+  "2.5 → 4": "2,5 → 4",
+  "9,000": "9.000",
+  "About me": "Sobre mim",
+  "I'm a Computer Science senior at UC Berkeley. The part of building AI I enjoy most is the part people often skip: checking whether it actually works. At CITEL in Paris that meant building the evaluation pipeline for an enterprise RAG system. At Berkeley it means testing an open-source AI tutor that real courses depend on.": "Estou no último ano de Ciência da Computação na UC Berkeley. A parte de construir IA de que eu mais gosto é a que muita gente pula: verificar se ela realmente funciona. Na CITEL, em Paris, isso significou construir o pipeline de avaliação de um sistema RAG corporativo. Em Berkeley, significa testar um tutor de IA de código aberto do qual cursos reais dependem.",
+  "I was born in Mexico, grew up in Istanbul, went to French schools my whole life and have worked in Paris, so I speak French, Spanish, English, Turkish and Portuguese. Outside of code you'll find me scuba diving, skiing, swimming, traveling or playing board games.": "Nasci no México, cresci em Istambul, estudei a vida toda em escolas francesas e já trabalhei em Paris, então falo francês, espanhol, inglês, turco e português. Fora do código, você vai me encontrar mergulhando, esquiando, nadando, viajando ou jogando jogos de tabuleiro.",
+  "Based inBerkeley, CA": "<em class=\"fl\">Moro em</em><span>Berkeley, CA</span>",
+  "StudyingB.A. Computer Science, UC Berkeley, May 2027": "<em class=\"fl\">Formação</em><span>Bacharelado em Ciência da Computação, UC Berkeley, maio de 2027</span>",
+  "InterestsAI evaluation · RAG · RL · Systems": "<em class=\"fl\">Interesses</em><span>Avaliação de IA · RAG · RL · Sistemas</span>",
+  "Off the keyboardScuba diving · Skiing · Swimming · Travel · Board games": "<em class=\"fl\">Longe do teclado</em><span>Mergulho · Esqui · Natação · Viagens · Jogos de tabuleiro</span>",
+  "LanguagesFrench · Spanish · English · Turkish · Portuguese": "<em class=\"fl\">Idiomas</em><span>Francês · Espanhol · Inglês · Turco · Português</span>",
+  "Which version of me?": "Qual versão de mim?",
+  "My RAG project was about telling current facts from outdated ones. Here's the same idea applied to me: drag the slider and see what was true about me at each point, and what was already in the past.": "Meu projeto de RAG era sobre separar fatos atuais de fatos desatualizados. Aqui está a mesma ideia aplicada a mim: arraste o controle e veja o que era verdade sobre mim em cada momento, e o que já tinha ficado no passado.",
+  "current then": "valia na época",
+  "in the past": "no passado",
+  "Summer 2022": "Verão 2022",
+  "Summer 2027": "Verão 2027",
+  "← drag →": "← arraste →",
+  "True at this point": "Verdade neste momento",
+  "Already in the past": "Já no passado",
+  "Experience": "Experiência",
+  "Fall 2026 – Present · Berkeley, CA": "Outono 2026 – presente · Berkeley, CA",
+  "Undergraduate Research Assistant · UC Berkeley, Open Adaptive Tutor (OATutor)": "Assistente de pesquisa (graduação) · <span class=\"org\">UC Berkeley, Open Adaptive Tutor (OATutor)</span>",
+  "Selected through URAP to join Prof. Zachary Pardos's team building an open-source AI adaptive tutoring system for college classrooms.": "Selecionada pelo URAP para entrar na equipe do Prof. Zachary Pardos, que desenvolve um sistema de tutoria adaptativa com IA, de código aberto, para salas de aula universitárias.",
+  "Platform QA for a tutor serving live SJSU and OpenStax courses with 13,000+ problems: built a Python/Playwright pipeline that auto-submits reference answers and verifies grading and LaTeX rendering, and found about 170 answers the grader couldn't read.": "QA da plataforma de um tutor usado em cursos reais da SJSU e da OpenStax com mais de 13.000 problemas: construí um pipeline em Python/Playwright que envia automaticamente as respostas de referência e verifica a correção e a renderização de LaTeX, e que encontrou cerca de 170 respostas que o corretor não conseguia ler.",
+  "Fixed 27 of those answers through pull requests, working with the development and content teams.": "Corrigi 27 dessas respostas com pull requests, junto com as equipes de desenvolvimento e de conteúdo.",
+  "Summer 2026 · Paris, France": "Verão 2026 · Paris, França",
+  "Software Engineering Intern, AI / RAG Systems · CITEL": "Estagiária de engenharia de software, IA / sistemas RAG · <span class=\"org\">CITEL</span>",
+  "Implemented LLM-assisted document classification and metadata-aware reranking for an enterprise RAG system (Groovy, Grails, Taack, LangChain4j).": "Implementei classificação de documentos assistida por LLM e reranking baseado em metadados para um sistema RAG corporativo (Groovy, Grails, Taack, LangChain4j).",
+  "Added configurable RAG controls for embedding models, chunking, classifiers, similarity thresholds and reranked retrieval.": "Adicionei controles configuráveis de RAG para modelos de embedding, chunking, classificadores, limiares de similaridade e busca com reranking.",
+  "Designed a 50-question golden set and built an automated evaluation pipeline (Geb/Selenium, Python) across models, prompts and retrieval modes: 3,000 answers and 9,000 LLM-judge scores. Average judged quality rose from 2.5 to 4 out of 5.": "Criei um conjunto de referência de 50 perguntas e construí um pipeline de avaliação automatizado (Geb/Selenium, Python) com vários modelos, prompts e modos de busca: 3.000 respostas e 9.000 notas de juízes LLM. A qualidade média avaliada subiu de 2,5 para 4, numa escala até 5.",
+  "Found that wrong labels came from stale metadata left in Postgres after reindexing, re-embedded the data and verified the fix.": "Descobri que rótulos errados vinham de metadados antigos que ficavam no Postgres depois da reindexação; refiz os embeddings e verifiquei a correção.",
+  "Integrated PostgreSQL/pgvector semantic retrieval and tested local embedding and chat models through Ollama.": "Integrei a busca semântica com PostgreSQL/pgvector e testei modelos locais de embedding e de chat com o Ollama.",
+  "Summer 2025 · Paris, France": "Verão 2025 · Paris, França",
+  "Software Engineering Intern, Taack Framework · CITEL": "Estagiária de engenharia de software, framework Taack · <span class=\"org\">CITEL</span>",
+  "Built a full-stack library app in Taack/Grails with admin and user roles, rentals, returns and rental history.": "Construí um app de biblioteca full-stack em Taack/Grails com perfis de administrador e usuário, empréstimos, devoluções e histórico.",
+  "Wrote step-by-step GitHub project skeletons and docs so new developers could learn the framework.": "Escrevi esqueletos de projeto no GitHub e documentação passo a passo para novos desenvolvedores aprenderem o framework.",
+  "Feb 2023 – Aug 2023 · Istanbul, Turkey": "Fev. 2023 – ago. 2023 · Istambul, Turquia",
+  "Startup Intern · First Batch": "Estagiária em startup · <span class=\"org\">First Batch</span>",
+  "Supported a startup building decentralized workloads for AI training, mapping developer and partnership channels.": "Apoiei uma startup que desenvolvia cargas de trabalho descentralizadas para treinar IA, mapeando canais de desenvolvedores e parcerias.",
+  "Summer 2022 · Istanbul, Turkey": "Verão 2022 · Istambul, Turquia",
+  "Software Engineering Intern · Solvoyo": "Estagiária de engenharia de software · <span class=\"org\">Solvoyo</span>",
+  "Improved web and UI features of supply-chain software used by Unilever, P&G and Schneider Electric.": "Melhorei funcionalidades web e de interface de um software de cadeia de suprimentos usado pela Unilever, P&amp;G e Schneider Electric.",
+  "Things I've built": "O que eu construí",
+  "I write up each project like an experiment: the question, what I built, what happened, and what I learned.": "Apresento cada projeto como um experimento: a pergunta, o que eu construí, o que aconteceu e o que aprendi.",
+  "ENTERPRISE RAG · CITEL, PARIS · SUMMER 2026 · 7 WEEKS": "RAG CORPORATIVO · CITEL, PARIS · VERÃO 2026 · 7 SEMANAS",
+  "Enterprise RAG system and evaluation pipeline": "Sistema RAG corporativo e pipeline de avaliação",
+  "Question": "Pergunta",
+  "What I built": "O que construí",
+  "Result": "Resultado",
+  "Lesson": "Lição",
+  "Goal": "Objetivo",
+  "Of all the options for an enterprise RAG over private documents (embedding models, chat models, chunk sizes, prompts, classification, reranking), which ones measurably improve answer quality?": "De todas as opções de um RAG corporativo sobre documentos privados (modelos de embedding, modelos de chat, tamanho dos chunks, prompts, classificação, reranking), quais melhoram a qualidade das respostas de forma mensurável?",
+  "Document classification, metadata-aware reranking and configurable retrieval on top of an existing RAG (Postgres with vector search). Then an evaluation pipeline from scratch: a 50-question golden set, every combination of settings tested, each answer scored by three LLM judges, and analysis in Jupyter to decide what to keep.": "Classificação de documentos, reranking baseado em metadados e busca configurável sobre um RAG existente (Postgres com busca vetorial). Depois, um pipeline de avaliação do zero: um conjunto de referência de 50 perguntas, todas as combinações de configurações testadas, cada resposta avaliada por três juízes LLM e uma análise no Jupyter para decidir o que manter.",
+  "3,000 answers and 9,000 judge scores, in 7 weeks. Swapping the embedding model raised average answer quality from 2.5 to 3.5 out of 5, and reranking plus classification raised it to 4 (LLM-judge scores).": "<strong>3.000 respostas e 9.000 notas de juízes, em 7 semanas.</strong> Trocar o modelo de embedding elevou a qualidade média das respostas de <strong>2,5 para 3,5 (de 5)</strong>, e reranking com classificação levou a <strong>4</strong> (notas de juízes LLM).",
+  "The RAG kept showing labels that no longer existed, always the same ones, so it wasn't hallucination. Old labels were stored beside each chunk's embedding and reindexing didn't clear them. I re-embedded and verified every new row. Consistent wrong outputs point to the data, not the model.": "O RAG continuava mostrando rótulos que já não existiam, sempre os mesmos, então não era alucinação. Os rótulos antigos ficavam guardados junto ao embedding de cada chunk e a reindexação não os apagava. Refiz os embeddings e verifiquei cada linha nova. Erros consistentes apontam para os dados, não para o modelo.",
+  "Internal company project": "Projeto interno da empresa",
+  "OPEN SOURCE · EDTECH · FALL 2026": "CÓDIGO ABERTO · EDTECH · OUTONO 2026",
+  "OATutor platform QA": "QA da plataforma OATutor",
+  "Does every problem in a live tutor actually grade correctly?": "Cada problema de um tutor em uso real é corrigido corretamente de verdade?",
+  "A Python/Playwright pipeline that auto-submits reference answers and checks grading and LaTeX rendering across 13,000+ problems used in live SJSU and OpenStax courses.": "Um pipeline em Python/Playwright que envia automaticamente as respostas de referência e confere a correção e a renderização de LaTeX em mais de 13.000 problemas usados em cursos reais da SJSU e da OpenStax.",
+  "It flagged about 170 answers the grader couldn't read. I fixed 27 through pull requests.": "Ele sinalizou <strong>cerca de 170 respostas</strong> que o corretor não conseguia ler. Corrigi <strong>27</strong> com pull requests.",
+  "FULL STACK · CITEL, PARIS · SUMMER 2025": "FULL STACK · CITEL, PARIS · VERÃO 2025",
+  "Book Library app & Taack tutorials": "App de biblioteca e tutoriais de Taack",
+  "Help new developers learn the Taack framework by building something real.": "Ajudar novos desenvolvedores a aprender o framework Taack construindo algo de verdade.",
+  "A full-stack library app in Taack/Grails with admin and user roles, book copies, rentals, returns and rental history.": "Um app de biblioteca full-stack em Taack/Grails com perfis de administrador e usuário, exemplares, empréstimos, devoluções e histórico de empréstimos.",
+  "Published step-by-step GitHub project skeletons and docs so developers can build each stage themselves.": "Publiquei esqueletos de projeto no GitHub e documentação passo a passo para que os desenvolvedores construam cada etapa por conta própria.",
+  "AI · RAG · FALL 2026": "IA · RAG · OUTONO 2026",
+  "\"Which version of me does the AI believe?\"": "\"Em qual versão de mim a IA acredita?\"",
+  "When my own documents contradict each other over time, which version does an AI believe?": "Quando meus próprios documentos se contradizem com o tempo, em qual versão uma IA acredita?",
+  "Labeling document versions cut outdated answers from 36% to 8% at about a quarter of the cost, across 300 runs.": "Rotular as versões dos documentos reduziu as respostas desatualizadas de <strong>36% para 8%</strong>, com <strong>cerca de um quarto do custo</strong>, em 300 execuções.",
+  "Code →": "Código →",
+  "Results chart →": "Gráfico de resultados →",
+  "Relevant coursework (UC Berkeley):": "Disciplinas relevantes (UC Berkeley):",
+  "Spring 2027:": "Primavera 2027:",
+  "Coursework projects (UC Berkeley):": "Projetos de disciplinas (UC Berkeley):",
+  "Secure encrypted file sharing (CS 161, Go) · RookieDB relational database (CS 186, Java)": "Compartilhamento seguro de arquivos criptografados (CS 161, Go) · RookieDB, banco de dados relacional (CS 186, Java)",
+  "Leadership & community": "Liderança e comunidade",
+  "Board Member · Open Computing Facility (OCF)": "Membro da diretoria · <span class=\"org\">Open Computing Facility (OCF)</span>",
+  "Berkeley's student-run computing group, where I'm learning how Linux servers, networking and containers fit together.": "O grupo de computação administrado por estudantes de Berkeley, onde estou aprendendo como servidores Linux, redes e containers se encaixam.",
+  "Technology Board Member · Brazilian Student Association (BRASA)": "Membro da diretoria de tecnologia · <span class=\"org\">Brazilian Student Association (BRASA)</span>",
+  "Built and maintained the club's public website and improved its accessibility.": "Construí e mantive o site público da associação e melhorei a acessibilidade dele.",
+  "May 2023 – Aug 2023": "Maio 2023 – ago. 2023",
+  "Ambassador · HUB21": "Embaixadora · <span class=\"org\">HUB21</span>",
+  "Ran workshops and webinars for aspiring programmers.": "Conduzi workshops e webinars para programadores iniciantes.",
+  "Toolbox": "Caixa de ferramentas",
+  "Let's talk": "Vamos conversar",
+  "I'm looking for new grad roles starting after May 2027 in software engineering and machine learning, especially at Bay Area startups. Email is the fastest way to reach me.": "Procuro vagas de recém-formada a partir de maio de 2027 em engenharia de software e machine learning, principalmente em startups da Bay Area. O jeito mais rápido de falar comigo é por e-mail.",
+  "Built by Tiffanie Guichard": "Feito por Tiffanie Guichard"
+ }
+};
+  </script>
+  <script>
+    // Time-travel slider. Index = semester; each fact is true from `s` to `e` (inclusive).
+    (function () {
+      const terms = ["Summer 2022","Fall 2022","Spring 2023","Summer 2023","Fall 2023","Spring 2024","Summer 2024",
+        "Fall 2024","Spring 2025","Summer 2025","Fall 2025","Spring 2026","Summer 2026","Fall 2026","Winter break 2026–27","Spring 2027","Summer 2027"];
+      const facts = [
+        { s: 0,  e: 3,  k: "school", t: "Student at a French high school in Istanbul" },
+        { s: 0,  e: 0,  k: "work",   t: "Software engineering intern at Solvoyo, Istanbul" },
+        { s: 2,  e: 3,  k: "work",   t: "Startup intern at First Batch (decentralized AI training)" },
+        { s: 3,  e: 3,  k: "community", t: "HUB21 ambassador, running workshops for new programmers" },
+        { s: 4,  e: 15, k: "school", t: "Computer Science student at UC Berkeley" },
+        { s: 5,  e: 11, k: "community", t: "BRASA technology board: built the club website" },
+        { s: 5,  e: 5,  k: "project", t: "Built a 2D tile-based game in Java and JavaScript" },
+        { s: 9,  e: 9,  k: "work",   t: "Intern at CITEL, Paris: Book Library app and Taack tutorials" },
+        { s: 12, e: 12, k: "work",   t: "AI/RAG intern at CITEL, Paris: reranking and a 9,000-score eval pipeline" },
+        { s: 13, e: 13, k: "project", t: "\"Which version of me?\" RAG project: outdated answers 36% to 8%" },
+        { s: 13, e: 15, k: "work",   t: "Research assistant on OATutor (URAP), platform QA" },
+        { s: 16, e: 16, k: "school", t: "Graduated from UC Berkeley, May 2027" },
+        { s: 16, e: 16, k: "work",   t: "Looking for a new grad role in SWE / ML" }
+      ];
+      const classes = {
+        4: "CS 61A", 5: "CS 61B · EECS 16A", 7: "CS 70 · Math 54", 8: "CS 61C · CS 188 (AI)",
+        10: "CS 161 (Security) · CS 169A (Software Eng.) · Engin 125", 11: "CS 162 (OS) · CS 186 (Databases) · Legal Studies 123",
+        13: "CS 189 (Machine Learning) · CS 168 (Networks)",
+        14: "done with CS 189 and CS 168 · next up: CS 185 (Deep RL) · CS 170 · CS 160",
+        15: "CS 185 (Deep RL) · CS 170 (Algorithms) · CS 160 (UI Design)"
+      };
+      // Which term is "now", from today's date, so the slider stays right after the site goes live.
+      const NOW = (function () {
+        const d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+        const v = y * 10000 + m * 100 + day;
+        if (v < 20261215) return 13;          // Fall 2026
+        if (v < 20270119) return 14;          // winter break
+        if (v < 20270601) return 15;          // Spring 2027
+        return 16;                            // after graduation
+      })();
+      const lang = () => window.CUR_LANG || "en";
+      const SL = k => ((window.SLIDER_TR || {})[lang()] || {})[k] || k;
+      const FT = k => (((window.FACTS_TR || {})[k]) || {})[lang()] || k;
+      const TT = term => {
+        if (lang() === "en") return term;
+        if (term.startsWith("Winter")) return SL(term);
+        const [season, year] = term.split(" ");
+        return SL(season) + " " + year;
+      };
+      const icon = { work: "💼", school: "🎓", community: "🤝", project: "🛠️" };
+      const r = document.getElementById("tt-range"), when = document.getElementById("tt-when");
+      const now = document.getElementById("tt-now"), old = document.getElementById("tt-old"), cls = document.getElementById("tt-classes");
+      function li(f, past) {
+        const el = document.createElement("li");
+        el.innerHTML = '<span class="ic" aria-hidden="true">' + icon[f.k] + '</span><span>' + FT(f.t) + '</span>' +
+          (past ? '<span class="badge">' + SL("until ") + TT(terms[f.e]) + '</span>' : '');
+        return el;
+      }
+      let expanded = false;
+      function render() {
+        const i = +r.value;
+        when.textContent = TT(terms[i]) + (i === NOW ? SL(" (now)") : "");
+        now.innerHTML = ""; old.innerHTML = "";
+        facts.filter(f => f.s <= i && i <= f.e).forEach(f => now.appendChild(li(f, false)));
+        const past = facts.filter(f => f.e < i).sort((a, b) => b.e - a.e || b.s - a.s);
+        const limit = (window.innerWidth < 700 && !expanded) ? 3 : past.length;
+        past.slice(0, limit).forEach(f => old.appendChild(li(f, true)));
+        if (past.length > limit) {
+          const more = document.createElement("li");
+          more.className = "more";
+          more.innerHTML = '<button type="button">' + SL("more").replace("{n}", past.length - limit) + '</button>';
+          more.querySelector("button").addEventListener("click", () => { expanded = true; render(); });
+          old.appendChild(more);
+        }
+        if (!past.length) old.innerHTML = '<li class="empty">' + (lang() === "en" ? "Nothing yet. This is the oldest version of me." : SL("empty")) + '</li>';
+        cls.textContent = classes[i] ? SL(i === 14 ? "Classes: " : "Taking: ") + (i === 14 && lang() !== "en" ? SL("done") : classes[i]) : "";
+      }
+      r.value = NOW;
+      r.addEventListener("input", render);
+      window.ttRender = render;
+      render();
+    })();
+  </script>
+  <script>
+    // Language switch: English is written in the page; other languages swap text in place.
+    (function () {
+      const SEL = "nav .nav-links a, h1, h2, h3, p:not(.coursework):not(.tt-classes), main li, dt, dd, .tag, .when, .status, .btn, " +
+        ".section-label, .tt-h, .tt-legend span, .tt-ticks span, .card-links a, .card-links span, .stat .lbl, .stat .num, .coursework .lbl, .cw-proj, .built";
+      const norm = t => t.replace(/\s+/g, " ").trim();
+      const chosen = [];
+      document.querySelectorAll(SEL).forEach(el => {
+        if (el.closest("#tt-now, #tt-old")) return;
+        if (chosen.some(c => c.contains(el))) return;
+        chosen.push(el);
+      });
+      const nodes = chosen.map(el => ({ el, key: norm(el.textContent), html: el.innerHTML }));
+      const sel = document.getElementById("lang");
+      function apply(lang) {
+        window.CUR_LANG = lang;
+        document.documentElement.lang = lang;
+        const dict = window.I18N[lang] || {};
+        nodes.forEach(n => { n.el.innerHTML = lang === "en" ? n.html : (dict[n.key] || n.html); });
+        if (window.ttRender) window.ttRender();
+        sel.value = lang;
+        try { localStorage.setItem("lang", lang); } catch (e) {}
+      }
+      sel.addEventListener("change", () => apply(sel.value));
+      let saved = "en";
+      try { saved = localStorage.getItem("lang") || "en"; } catch (e) {}
+      apply(["en", "fr", "tr", "es", "pt"].includes(saved) ? saved : "en");
+    })();
+  </script>
+</body>
+</html>
